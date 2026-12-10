@@ -21,55 +21,63 @@
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
-      video.poster = window.innerWidth < 768
-        ? (config.heroBrandMobile || "./assets/hero-brand-mobile.png")
-        : (config.heroBrandDesktop || "./assets/hero-brand-desktop.png");
+      video.poster = config.heroBrand || "./assets/hero-brand-centered.jpg";
       video.src = config.heroVideoUrl;
       video.setAttribute("aria-label", "짓다 로컬 브랜드 스튜디오 영상");
       brandMedia.replaceChildren(video);
-    } else if (brandMedia) {
-      const picture = brandMedia.querySelector("picture");
-      if (picture) {
-        const source = picture.querySelector("source");
-        const img = picture.querySelector("img");
-        if (source && config.heroBrandMobile) source.srcset = config.heroBrandMobile;
-        if (img && config.heroBrandDesktop) img.src = config.heroBrandDesktop;
+    } else if (brandMedia && config.heroBrand) {
+      const img = brandMedia.querySelector("img");
+      if (img) img.src = config.heroBrand;
+    }
+
+    if (config.networkPhotos) {
+      Object.entries(config.networkPhotos).forEach(([key, url]) => {
+        document.querySelectorAll(`[data-network-img="${key}"]`).forEach((img) => {
+          img.src = url;
+        });
+      });
+    }
+  }
+
+  function initScrollProgressAndHeroParallax() {
+    const bar = document.querySelector("[data-scroll-progress]");
+    const stage = document.querySelector("[data-curtain-stage]");
+    let ticking = false;
+
+    function updateOnScroll() {
+      ticking = false;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar && docHeight > 0) {
+        const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
+        bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+      if (stage && !reducedMotionQuery.matches) {
+        const y = window.scrollY;
+        const h = stage.offsetHeight || window.innerHeight;
+        if (y <= h * 1.2) {
+          stage.style.setProperty("--hero-scroll-y", `${(y * 0.14).toFixed(1)}px`);
+        }
       }
     }
 
-    const osImg = document.querySelector('[data-config-src="heroOs"]');
-    if (osImg) {
-      const osPicture = osImg.closest("picture");
-      const osSource = osPicture ? osPicture.querySelector("source") : null;
-      if (osSource && config.heroOsMobile) osSource.srcset = config.heroOsMobile;
-      if (config.heroOsDesktop) osImg.src = config.heroOsDesktop;
-    }
-
-    if (Array.isArray(config.layers)) {
-      config.layers.forEach((layer) => {
-        const img = document.querySelector(`[data-config-layer="${layer.id}"]`);
-        if (img) {
-          if (layer.image) img.src = layer.image;
-          if (layer.alt) img.alt = layer.alt;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateOnScroll);
         }
-      });
-    }
-
-    if (Array.isArray(config.concepts)) {
-      config.concepts.forEach((concept) => {
-        const img = document.querySelector(`[data-config-concept="${concept.id}"]`);
-        if (img) {
-          if (concept.image) img.src = concept.image;
-          if (concept.alt) img.alt = concept.alt;
-        }
-      });
-    }
+      },
+      { passive: true }
+    );
+    updateOnScroll();
   }
 
   function initHeroCurtain() {
     const stage = document.querySelector("[data-curtain-stage]");
     const divider = document.querySelector("[data-curtain-divider]");
     const cue = document.querySelector("[data-curtain-cue]");
+    const docCards = Array.from(document.querySelectorAll(".doc-card"));
     if (!stage || !divider) return;
 
     const HOVER_MIN = 2;
@@ -78,8 +86,8 @@
     const DRAG_MAX = 100;
     const LERP_FACTOR = 0.18;
 
-    let currentPos = 48;
-    let targetPos = 48;
+    let currentPos = 50;
+    let targetPos = 50;
     let rafId = null;
 
     let pointerDown = false;
@@ -97,19 +105,34 @@
       cue.classList.add("is-dismissed");
     }
 
+    function updateRevealedCards(pos) {
+      docCards.forEach((card) => {
+        const revealAt = Number(card.dataset.revealX || 50);
+        card.classList.toggle("is-revealed", pos <= revealAt + 16);
+      });
+    }
+
     function renderPos(pos) {
       stage.style.setProperty("--curtain-pos", `${pos.toFixed(2)}%`);
       divider.setAttribute("aria-valuenow", String(Math.round(pos)));
+      updateRevealedCards(pos);
     }
 
     function updateParallax(clientX, clientY) {
-      if (reducedMotionQuery.matches || stage.classList.contains("is-motion-paused")) return;
+      if (reducedMotionQuery.matches) return;
       const rect = stage.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const nx = (clientX - rect.left) / rect.width - 0.5;
       const ny = (clientY - rect.top) / rect.height - 0.5;
-      stage.style.setProperty("--os-px", `${(-nx * 14).toFixed(1)}px`);
-      stage.style.setProperty("--os-py", `${(-ny * 10).toFixed(1)}px`);
+
+      stage.style.setProperty("--brand-px", `${(-nx * 10).toFixed(1)}px`);
+      stage.style.setProperty("--brand-py", `${(-ny * 8).toFixed(1)}px`);
+
+      docCards.forEach((card) => {
+        const depth = Number(card.dataset.parallaxDepth || 1);
+        card.style.setProperty("--dx", `${(-nx * 16 * depth).toFixed(1)}px`);
+        card.style.setProperty("--dy", `${(-ny * 12 * depth).toFixed(1)}px`);
+      });
     }
 
     function stepAnimation() {
@@ -135,7 +158,7 @@
 
     function setTarget(nextPos, { immediate = false, min = HOVER_MIN, max = HOVER_MAX } = {}) {
       targetPos = clamp(nextPos, min, max);
-      if (Math.abs(targetPos - 48) > 6) {
+      if (Math.abs(targetPos - 50) > 6) {
         dismissCue();
       }
       if (immediate || reducedMotionQuery.matches) {
@@ -154,7 +177,7 @@
 
     function clientXToPercent(clientX) {
       const rect = stage.getBoundingClientRect();
-      if (!rect.width) return 48;
+      if (!rect.width) return 50;
       return ((clientX - rect.left) / rect.width) * 100;
     }
 
@@ -162,7 +185,6 @@
       return Boolean(target && target.closest("a, button, input, textarea, select"));
     }
 
-    // Mouse follow & active drag anywhere across the hero stage
     stage.addEventListener("pointerdown", (event) => {
       if (isInteractiveTarget(event.target)) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -178,7 +200,7 @@
         try {
           stage.setPointerCapture(event.pointerId);
         } catch (_) {
-          // Ignore capture errors on synthetic events
+          // Ignore on synthetic events
         }
         setTarget(clientXToPercent(event.clientX), {
           immediate: true,
@@ -191,7 +213,6 @@
     });
 
     stage.addEventListener("pointermove", (event) => {
-      // Touch / pen drag handling (only lock when swipe is predominantly horizontal)
       if (pointerDown && event.pointerId === activePointerId) {
         if (!dragLocked) {
           const dx = Math.abs(event.clientX - startX);
@@ -205,7 +226,6 @@
               // Ignore
             }
           } else if (dy > 8 && dy >= dx) {
-            // Vertical scroll gesture: release drag tracking so page scrolls naturally
             pointerDown = false;
             activePointerId = null;
             return;
@@ -223,7 +243,6 @@
         return;
       }
 
-      // Desktop cursor hover follow without needing to hold a button
       if (event.pointerType === "mouse") {
         if (isInteractiveTarget(event.target)) return;
         setTarget(clientXToPercent(event.clientX), {
@@ -255,7 +274,6 @@
     stage.addEventListener("pointerup", releaseDrag);
     stage.addEventListener("pointercancel", releaseDrag);
 
-    // Keyboard slider support on hairline divider (R-32)
     divider.addEventListener("keydown", (event) => {
       const step = event.shiftKey ? 12 : 5;
       let next = null;
@@ -275,14 +293,13 @@
       }
     });
 
-    // Subtle initial reveal sweep on first load to telegraph live split without a clunky button
-    renderPos(48);
+    renderPos(50);
     if (!reducedMotionQuery.matches) {
       window.setTimeout(() => {
         if (!cueDismissed && !pointerDown) {
-          currentPos = 55;
-          renderPos(55);
-          targetPos = 46;
+          currentPos = 56;
+          renderPos(56);
+          targetPos = 49;
           if (!rafId) {
             rafId = window.requestAnimationFrame(stepAnimation);
           }
@@ -291,183 +308,241 @@
     }
   }
 
-  function initLivingOsSimulation() {
-    const stage = document.querySelector("[data-curtain-stage]");
-    const toggleBtn = document.querySelector("[data-motion-toggle]");
-    const toggleText = document.querySelector("[data-motion-toggle-text]");
-    const badgeEl = document.querySelector("[data-agent-badge]");
-    const titleEl = document.querySelector("[data-agent-title]");
-    const descEl = document.querySelector("[data-agent-desc]");
-    const svgs = Array.from(document.querySelectorAll(".os-network-svg"));
-    const nodeGroups = Array.from(document.querySelectorAll("[data-node-stage]"));
-    const flowLinks = Array.from(document.querySelectorAll("[data-stage-link]"));
+  function animateCountUp(el) {
+    if (el.dataset.counted === "true") return;
+    el.dataset.counted = "true";
 
-    if (!stage) return;
+    const target = Number(el.dataset.countup);
+    const suffix = el.dataset.suffix || "";
+    const decimals = Number(el.dataset.decimals || 0);
+    if (Number.isNaN(target)) return;
 
-    const stages = [
+    if (reducedMotionQuery.matches) {
+      el.textContent = `${target.toFixed(decimals)}${suffix}`;
+      return;
+    }
+
+    const duration = 950;
+    const start = performance.now();
+
+    function frame(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = target * eased;
+      el.textContent = `${val.toFixed(decimals)}${suffix}`;
+      if (t < 1) {
+        window.requestAnimationFrame(frame);
+      } else {
+        el.textContent = `${target.toFixed(decimals)}${suffix}`;
+      }
+    }
+
+    window.requestAnimationFrame(frame);
+  }
+
+  function initRevealsAndCountups() {
+    const revealEls = Array.from(document.querySelectorAll(".reveal"));
+    const editorialCols = document.querySelector(".editorial-columns");
+    const countupEls = Array.from(document.querySelectorAll("[data-countup]"));
+
+    if (reducedMotionQuery.matches || typeof IntersectionObserver === "undefined") {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+      if (editorialCols) editorialCols.classList.add("is-drawn");
+      countupEls.forEach(animateCountUp);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          if (entry.target === editorialCols) {
+            entry.target.classList.add("is-drawn");
+          }
+          entry.target.querySelectorAll("[data-countup]").forEach(animateCountUp);
+          if (entry.target.hasAttribute("data-countup")) {
+            animateCountUp(entry.target);
+          }
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+    if (editorialCols) observer.observe(editorialCols);
+    countupEls.forEach((el) => observer.observe(el));
+  }
+
+  function initStickyStory() {
+    const section = document.querySelector("[data-sticky-story]");
+    if (!section) return;
+
+    const steps = Array.from(section.querySelectorAll("[data-story-step]"));
+    const photos = Array.from(section.querySelectorAll("[data-story-photo]"));
+    const dots = Array.from(section.querySelectorAll("[data-story-dot]"));
+    const tagEl = section.querySelector("[data-story-tag]");
+    const textEl = section.querySelector("[data-story-text]");
+
+    const scenes = [
       {
-        stageId: 0,
-        badge: "AGENT 01",
-        title: "니치 발굴 · 합성 고객",
-        desc: "검색·커뮤니티 결핍 키워드 수집 및 가상 고객 1,000명 시뮬레이션"
+        tag: "STEP 01 · 기존 브랜드 재도약",
+        text: "지원 종료 후 성장이 멈춘 농촌 브랜드에 AI 운영 엔진을 얹어 다시 판매를 일으킵니다."
       },
       {
-        stageId: 1,
-        badge: "STEP 02 · OEM",
-        title: "공장 거점 · 원물 매칭",
-        desc: "구좌 비규격 당근·성산 월동무와 6차산업 HACCP 유휴 설비 연결"
+        tag: "STEP 02 · 공장 거점 농가 연결",
+        text: "공장 신설 0원으로 6차산업 HACCP 유휴 설비와 주변 농가 비규격 원물을 위탁·OEM 연결합니다."
       },
       {
-        stageId: 2,
-        badge: "AGENT 02",
-        title: "브랜드 · 스튜디오 빌더",
-        desc: "7일·50만 원 이하 목표 · 라벨·상세페이지·숏폼 20종 자동 설계"
+        tag: "STEP 03 · 4대 AI 에이전트 & 30만 원 검증",
+        text: "7일·50만 원 이하로 설계하고 2주·30만 원 소량 테스트로 검증된 브랜드만 키웁니다."
       },
       {
-        stageId: 3,
-        badge: "AGENT 03",
-        title: "자율 그로스 · 30만 원 테스트",
-        desc: "2주 소액 A/B 테스트 (CTR 1.5%·장바구니 3%) · 하위 70% 자동 중단"
-      },
-      {
-        stageId: 4,
-        badge: "AGENT 04 · 환류",
-        title: "데이터 플라이휠 · 정산 42%",
-        desc: "리뷰→다음 배치 스펙 반영 · 선불 0원 매출 쉐어 42% 파트너 환원"
+        tag: "STEP 04 · 축제 팬덤 & 데이터 플라이휠",
+        text: "3일 축제를 365일 구독으로 잇고, 축적된 판매·리뷰 데이터가 다음 브랜드의 초기값이 됩니다."
       }
     ];
 
-    let activeIndex = 0;
-    let timerId = null;
-    let isPaused = reducedMotionQuery.matches;
+    let currentIdx = 0;
 
-    function applyStage(idx) {
-      const current = stages[idx];
-      if (badgeEl) badgeEl.textContent = current.badge;
-      if (titleEl) titleEl.textContent = current.title;
-      if (descEl) descEl.textContent = current.desc;
+    function setActiveStep(idx) {
+      if (idx === currentIdx && steps[idx]?.classList.contains("is-active")) return;
+      currentIdx = idx;
 
-      nodeGroups.forEach((node) => {
-        const match = Number(node.dataset.nodeStage) === current.stageId;
-        node.classList.toggle("is-stage-active", match);
+      steps.forEach((step, i) => {
+        const active = i === idx;
+        step.classList.toggle("is-active", active);
+        const btn = step.querySelector(".story-step-btn");
+        if (btn) btn.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
-      flowLinks.forEach((line) => {
-        const match = Number(line.dataset.stageLink) === current.stageId;
-        line.classList.toggle("is-stage-active", match);
-      });
-    }
-
-    function syncMotionState(paused) {
-      isPaused = paused;
-      stage.classList.toggle("is-motion-paused", isPaused);
-
-      svgs.forEach((svg) => {
-        if (typeof svg.pauseAnimations === "function") {
-          if (isPaused) {
-            svg.pauseAnimations();
-          } else {
-            svg.unpauseAnimations();
-          }
-        }
+      photos.forEach((photo, i) => {
+        photo.classList.toggle("is-active", i === idx);
       });
 
-      if (toggleBtn) {
-        toggleBtn.setAttribute("aria-pressed", isPaused ? "true" : "false");
-        toggleBtn.setAttribute(
-          "aria-label",
-          isPaused ? "뒷단 시스템 애니메이션 재생" : "뒷단 시스템 애니메이션 일시정지"
-        );
-        const icon = toggleBtn.querySelector(".motion-toggle-icon");
-        if (icon) icon.textContent = isPaused ? "▶" : "❚❚";
-      }
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === idx);
+      });
 
-      if (toggleText) {
-        toggleText.textContent = isPaused ? "모션 재생" : "모션 일시정지";
-      }
-
-      if (timerId) {
-        window.clearInterval(timerId);
-        timerId = null;
-      }
-
-      if (!isPaused) {
-        timerId = window.setInterval(() => {
-          activeIndex = (activeIndex + 1) % stages.length;
-          applyStage(activeIndex);
-        }, 2800);
+      const meta = scenes[idx];
+      if (meta && tagEl && textEl) {
+        tagEl.textContent = meta.tag;
+        textEl.textContent = meta.text;
       }
     }
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        syncMotionState(!isPaused);
-      });
-    }
-
-    reducedMotionQuery.addEventListener("change", () => {
-      syncMotionState(reducedMotionQuery.matches);
+    steps.forEach((step, idx) => {
+      const btn = step.querySelector(".story-step-btn");
+      if (btn) {
+        btn.addEventListener("click", () => setActiveStep(idx));
+      }
     });
 
-    applyStage(0);
-    syncMotionState(isPaused);
-  }
-
-  function initLowerSectionInteractions() {
-    // 1. Calm scroll reveal
-    const revealEls = Array.from(document.querySelectorAll(".reveal"));
-    if (reducedMotionQuery.matches || typeof IntersectionObserver === "undefined") {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
-    } else {
-      const observer = new IntersectionObserver(
+    if (typeof IntersectionObserver !== "undefined") {
+      const stepObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
+              const idx = Number(entry.target.dataset.storyStep || 0);
+              setActiveStep(idx);
             }
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+        { rootMargin: "-34% 0px -42% 0px", threshold: 0.1 }
       );
-      revealEls.forEach((el) => observer.observe(el));
+      steps.forEach((step) => stepObserver.observe(step));
     }
 
-    // 2. Interactive 4-Agent rail
-    const stepItems = Array.from(document.querySelectorAll("[data-step-item]"));
-    stepItems.forEach((item) => {
-      const btn = item.querySelector(".step-trigger");
-      if (!btn) return;
-      btn.addEventListener("click", () => {
-        stepItems.forEach((other) => {
-          const isTarget = other === item;
-          other.classList.toggle("is-active", isTarget);
-          const otherBtn = other.querySelector(".step-trigger");
-          if (otherBtn) otherBtn.setAttribute("aria-expanded", isTarget ? "true" : "false");
-        });
+    setActiveStep(0);
+  }
+
+  function initConceptShowcase() {
+    const section = document.querySelector("[data-concept-showcase]");
+    const concepts = Array.isArray(config.concepts) ? config.concepts : [];
+    if (!section || !concepts.length) return;
+
+    const imgEl = section.querySelector("[data-spotlight-img]");
+    const chipEl = section.querySelector("[data-spotlight-chip]");
+    const titleEl = section.querySelector("[data-spotlight-title]");
+    const descEl = section.querySelector("[data-spotlight-desc]");
+    const metaEl = section.querySelector("[data-spotlight-meta]");
+    const oemEl = section.querySelector("[data-spotlight-oem]");
+    const buttons = Array.from(section.querySelectorAll("[data-concept-btn]"));
+
+    let activeIdx = 0;
+
+    function selectConcept(idx) {
+      const item = concepts[idx];
+      if (!item) return;
+      activeIdx = idx;
+
+      buttons.forEach((btn, i) => {
+        const active = i === idx;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
       });
-    });
 
-    // 3. Interactive RS Bar & Legend sync
-    const rsCard = document.querySelector("[data-rs-card]");
-    if (rsCard) {
-      const bar = rsCard.querySelector(".rs-bar");
-      const segs = Array.from(rsCard.querySelectorAll("[data-rs-seg]"));
-      const legends = Array.from(rsCard.querySelectorAll("[data-rs-legend]"));
-
-      function highlightKey(key) {
-        if (!bar) return;
-        bar.classList.toggle("has-highlight", Boolean(key));
-        segs.forEach((seg) => seg.classList.toggle("is-highlighted", seg.dataset.rsSeg === key));
-        legends.forEach((li) => li.classList.toggle("is-highlighted", li.dataset.rsLegend === key));
+      if (imgEl) {
+        if (reducedMotionQuery.matches) {
+          imgEl.src = item.image;
+          imgEl.alt = item.alt;
+        } else {
+          imgEl.classList.add("is-switching");
+          window.setTimeout(() => {
+            imgEl.src = item.image;
+            imgEl.alt = item.alt;
+            imgEl.classList.remove("is-switching");
+          }, 140);
+        }
       }
 
-      legends.forEach((li) => {
-        const key = li.dataset.rsLegend;
-        li.addEventListener("mouseenter", () => highlightKey(key));
-        li.addEventListener("mouseleave", () => highlightKey(null));
-      });
+      if (chipEl) {
+        chipEl.className = `material-chip ${item.chipClass || "chip-clay"}`;
+        chipEl.textContent = `${item.num} · ${item.origin}`;
+      }
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (metaEl) metaEl.textContent = item.meta;
+      if (oemEl) oemEl.textContent = `${item.oem} · 컨셉 시뮬레이션`;
     }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.conceptBtn || 0);
+        if (idx !== activeIdx) selectConcept(idx);
+      });
+    });
+  }
+
+  function initRsInteractions() {
+    const wrap = document.querySelector("[data-rs-bar-wrap]");
+    if (!wrap) return;
+
+    const bar = wrap.querySelector(".rs-full-bar");
+    const segs = Array.from(wrap.querySelectorAll("[data-rs-seg]"));
+    const btns = Array.from(wrap.querySelectorAll("[data-rs-legend]"));
+
+    let pinnedKey = null;
+
+    function applyHighlight(key) {
+      if (!bar) return;
+      bar.classList.toggle("has-highlight", Boolean(key));
+      segs.forEach((seg) => seg.classList.toggle("is-highlighted", seg.dataset.rsSeg === key));
+      btns.forEach((btn) => btn.classList.toggle("is-highlighted", btn.dataset.rsLegend === key));
+    }
+
+    btns.forEach((btn) => {
+      const key = btn.dataset.rsLegend;
+      btn.addEventListener("mouseenter", () => applyHighlight(key));
+      btn.addEventListener("mouseleave", () => applyHighlight(pinnedKey));
+      btn.addEventListener("focus", () => applyHighlight(key));
+      btn.addEventListener("blur", () => applyHighlight(pinnedKey));
+      btn.addEventListener("click", () => {
+        pinnedKey = pinnedKey === key ? null : key;
+        applyHighlight(pinnedKey);
+      });
+    });
   }
 
   function initPartnerForm() {
@@ -532,9 +607,12 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     applySiteConfig();
+    initScrollProgressAndHeroParallax();
     initHeroCurtain();
-    initLivingOsSimulation();
-    initLowerSectionInteractions();
+    initRevealsAndCountups();
+    initStickyStory();
+    initConceptShowcase();
+    initRsInteractions();
     initPartnerForm();
   });
 })();
