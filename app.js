@@ -309,30 +309,37 @@
 
     const heroFill = document.querySelector('[data-dwell-fill="hero"]');
     const problemFill = document.querySelector('[data-dwell-fill="problem"]');
-    const storyFill = document.querySelector('[data-dwell-fill="story"]');
 
     const problemCols = Array.from(document.querySelectorAll("[data-problem-col]"));
-    const storyTabs = Array.from(document.querySelectorAll("[data-story-tab]"));
+    const storyVFill = document.querySelector("[data-story-vfill]");
+    const storyVThumb = document.querySelector("[data-story-vthumb]");
+    const storyVMarks = Array.from(document.querySelectorAll("[data-story-vmark]"));
     const storyPanels = Array.from(document.querySelectorAll("[data-story-panel]"));
     const storyPhotos = Array.from(document.querySelectorAll("[data-story-photo]"));
     const storyCounter = document.querySelector("[data-story-counter]");
+    const storyNext = document.querySelector("[data-story-next]");
+
+    const nextLabels = [
+      "스크롤하여 다음 · 02 공장 거점 농가 연결 ↓",
+      "스크롤하여 다음 · 03 4대 AI · 30만 원 검증 ↓",
+      "스크롤하여 다음 · 04 축제 팬덤 & 플라이휠 ↓",
+      "계속 스크롤 · 다음 화면 초니치 브랜드 ↓"
+    ];
 
     const rail = document.querySelector("[data-chapter-rail]");
     const railDots = Array.from(document.querySelectorAll("[data-rail-target]"));
     const navLinks = Array.from(document.querySelectorAll(".header-nav a"));
     const chapters = Array.from(document.querySelectorAll("[data-chapter]"));
 
-    let activeStoryIdx = 0;
-    let manualStoryLockUntil = 0;
+    let activeStoryIdx = -1;
 
     function setStoryStep(idx) {
-      if (idx === activeStoryIdx && storyPanels[idx] && !storyPanels[idx].hidden) return;
+      if (idx === activeStoryIdx) return;
       activeStoryIdx = idx;
 
-      storyTabs.forEach((tab, i) => {
-        const active = i === idx;
-        tab.classList.toggle("is-active", active);
-        tab.setAttribute("aria-selected", active ? "true" : "false");
+      storyVMarks.forEach((mark, i) => {
+        mark.classList.toggle("is-active", i === idx);
+        mark.classList.toggle("is-passed", i < idx);
       });
 
       storyPanels.forEach((panel, i) => {
@@ -348,24 +355,10 @@
       if (storyCounter) {
         storyCounter.textContent = `0${idx + 1} / 0${storyPanels.length}`;
       }
+      if (storyNext) {
+        storyNext.textContent = nextLabels[idx] || "";
+      }
     }
-
-    storyTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const idx = Number(tab.dataset.storyTab || 0);
-        manualStoryLockUntil = performance.now() + 900;
-        setStoryStep(idx);
-
-        // Also sync scroll position inside story runway on desktop so scrolling continues from clicked step
-        if (storyRunway && window.innerWidth >= 960 && !reducedMotionQuery.matches) {
-          const rect = storyRunway.getBoundingClientRect();
-          const runwayTop = window.scrollY + rect.top;
-          const scrollable = Math.max(1, storyRunway.offsetHeight - window.innerHeight);
-          const targetY = runwayTop + (idx / Math.max(1, storyPanels.length - 1)) * scrollable * 0.92;
-          window.scrollTo({ top: targetY, behavior: "smooth" });
-        }
-      });
-    });
 
     function runwayProgress(el) {
       if (!el) return 0;
@@ -412,20 +405,18 @@
         });
       }
 
-      // 4. Page 3 (Story) single-frame sticky progression (STEP 01 -> 04)
+      // 4. Page 3 (Story) pure downward scroll-driven vertical track + locked readable focus
       const storyP = runwayProgress(storyRunway);
-      if (storyFill) storyFill.style.transform = `scaleX(${storyP.toFixed(3)})`;
-      if (
-        storyRunway &&
-        window.innerWidth >= 960 &&
-        !reducedMotionQuery.matches &&
-        performance.now() > manualStoryLockUntil
-      ) {
-        const rect = storyRunway.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.4 && rect.bottom >= window.innerHeight * 0.4) {
-          const stepIdx = Math.min(3, Math.floor(storyP * 3.999));
-          setStoryStep(stepIdx);
-        }
+      if (storyVFill) {
+        const fillY = 0.06 + storyP * 0.94;
+        storyVFill.style.transform = `scaleY(${fillY.toFixed(3)})`;
+      }
+      if (storyVThumb) {
+        storyVThumb.style.top = `${(storyP * 100).toFixed(2)}%`;
+      }
+      if (storyRunway && window.innerWidth >= 960 && !reducedMotionQuery.matches) {
+        const stepIdx = Math.min(3, Math.floor(storyP * 3.999));
+        setStoryStep(stepIdx);
       }
 
       // 5. Active chapter indicator (right rail & top nav)
