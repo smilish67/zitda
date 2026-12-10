@@ -83,9 +83,22 @@
     const clamp = (val) => Math.min(MAX_POS, Math.max(MIN_POS, val));
     const isDesktop = () => window.innerWidth >= 768;
 
+    const pins = Array.from(stage.querySelectorAll(".os-pin"));
+
+    function updatePins(pos) {
+      const desktop = isDesktop();
+      pins.forEach((pin) => {
+        const pinX = Number(pin.dataset.pinX || 100);
+        const pinY = Number(pin.dataset.pinY || 100);
+        const shouldHide = desktop ? pos > pinX - 4 : pos > pinY - 5;
+        pin.classList.toggle("is-hidden", shouldHide);
+      });
+    }
+
     function renderPos(pos) {
       stage.style.setProperty("--curtain-pos", `${pos.toFixed(2)}%`);
       handle.setAttribute("aria-valuenow", String(Math.round(pos)));
+      updatePins(pos);
     }
 
     function stepAnimation() {
@@ -193,6 +206,10 @@
       if (reducedMotionQuery.matches) {
         setTarget(50, true);
       }
+    });
+
+    window.addEventListener("resize", () => {
+      updatePins(currentPos);
     });
 
     renderPos(50);
