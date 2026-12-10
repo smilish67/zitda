@@ -134,10 +134,10 @@
     }
 
     setHeroCurtainFromScroll = (progress) => {
-      if (userControllingHero || pointerDown || reducedMotionQuery.matches) return;
+      if (userControllingHero || pointerDown) return;
       // Gently glide curtain from 56% -> 26% during Page 1 scroll dwell to showcase network
       const pos = 56 - progress * 30;
-      setTarget(pos, { immediate: false, min: 15, max: 85 });
+      setTarget(pos, { immediate: reducedMotionQuery.matches, min: 15, max: 85 });
     };
 
     function clientXToPercent(clientX) {
@@ -391,7 +391,7 @@
       // 3. Page 2 (Field Reality) dwell progress -> progressively illuminates 3 columns
       const probP = runwayProgress(problemRunway);
       if (problemFill) problemFill.style.transform = `scaleX(${probP.toFixed(3)})`;
-      if (window.innerWidth >= 860 && !reducedMotionQuery.matches) {
+      if (window.innerWidth >= 860) {
         problemCols.forEach((col, i) => {
           const threshold = i === 0 ? -0.1 : i === 1 ? 0.28 : 0.62;
           const lit = probP >= threshold;
@@ -414,7 +414,7 @@
       if (storyVThumb) {
         storyVThumb.style.top = `${(storyP * 100).toFixed(2)}%`;
       }
-      if (storyRunway && window.innerWidth >= 960 && !reducedMotionQuery.matches) {
+      if (storyRunway && window.innerWidth >= 960) {
         const stepIdx = Math.min(3, Math.floor(storyP * 3.999));
         setStoryStep(stepIdx);
       }

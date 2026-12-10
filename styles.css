@@ -479,9 +479,10 @@ button:disabled {
   user-select: none;
   -webkit-user-select: none;
   cursor: ew-resize;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
-  min-height: 620px;
+  min-height: 100svh;
   overflow: hidden;
 }
 
@@ -508,15 +509,16 @@ button:disabled {
   flex-direction: column;
   justify-content: center;
   gap: 14px;
-  max-width: 1400px;
+  width: 100%;
+  max-width: min(1840px, 92vw);
   margin: 0 auto;
-  padding: 96px clamp(16px, 3.6vw, 56px) 256px;
+  padding: clamp(82px, 9.5dvh, 116px) clamp(16px, 3.2vw, 56px) clamp(232px, 27dvh, 310px);
 }
 
 @media (min-width: 768px) {
   .network-gallery {
-    padding: 96px clamp(28px, 4.2vw, 64px) 236px;
-    gap: 20px;
+    padding: clamp(88px, 9.5dvh, 120px) clamp(24px, 3.4vw, 60px) clamp(236px, 26dvh, 300px);
+    gap: clamp(14px, 2dvh, 24px);
   }
 }
 
@@ -553,6 +555,7 @@ button:disabled {
 .doc-photo-frame {
   width: 100%;
   aspect-ratio: 4 / 3;
+  max-height: clamp(140px, 26dvh, 240px);
   overflow: hidden;
   border-radius: 6px;
   background: #1B1F1B;
@@ -562,11 +565,13 @@ button:disabled {
 @media (min-width: 768px) {
   .doc-photo-frame {
     aspect-ratio: 10 / 10.6;
+    max-height: clamp(210px, 46dvh, 560px);
   }
 
   .doc-card-2 .doc-photo-frame,
   .doc-card-4 .doc-photo-frame {
     aspect-ratio: 10 / 9.5;
+    max-height: clamp(195px, 42dvh, 500px);
   }
 }
 
@@ -775,20 +780,20 @@ button:disabled {
 
 @media (min-width: 768px) {
   .hero-copy-wrap {
-    padding: 0 40px 22px;
+    padding: 0 40px clamp(20px, 2.8dvh, 34px);
     gap: 18px;
   }
 }
 
 .hero-copy {
-  max-width: 780px;
+  max-width: 860px;
   margin: 0 auto;
   text-align: center;
 }
 
 .hero-title {
-  margin: 0 0 8px;
-  font-size: clamp(27px, 4.1vw, 52px);
+  margin: 0 0 10px;
+  font-size: clamp(27px, 3.8vw, 60px);
   font-weight: 700;
   line-height: 1.16;
   letter-spacing: -0.025em;
@@ -796,8 +801,8 @@ button:disabled {
 }
 
 .hero-subtitle {
-  margin: 0 0 18px;
-  font-size: clamp(13px, 1.35vw, 16px);
+  margin: 0 0 20px;
+  font-size: clamp(13px, 1.2vw, 18px);
   color: #D8DDD4;
   font-weight: 400;
 }
@@ -2015,41 +2020,7 @@ button:disabled {
     scroll-behavior: auto;
   }
 
-  .runway-hero,
-  .runway-problem,
-  .runway-story {
-    height: auto;
-  }
-
-  .sticky-viewport {
-    position: relative;
-    height: auto;
-  }
-
-  .story-frame-grid {
-    height: auto;
-  }
-
-  .story-vtrack {
-    display: none;
-  }
-
-  .story-scroll-stage {
-    grid-template-columns: 1fr;
-  }
-
-  .story-panel[hidden] {
-    display: flex;
-    padding-top: 24px;
-    border-top: 1px solid var(--hairline);
-  }
-
-  .story-panels {
-    gap: 24px;
-  }
-
-  .reveal,
-  .editorial-col {
+  .reveal {
     opacity: 1;
     transform: none;
   }
