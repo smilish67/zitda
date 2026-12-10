@@ -17,7 +17,7 @@ window.ZITDA_CONFIG = {
 
   // 히어로 스튜디오 & OS X-Ray 이미지
   heroBrandDesktop: "./assets/hero-brand-desktop.png",
-  heroOsDesktop: "./assets/hero-os-desktop.png",
+  heroOsDesktop: "./assets/hero-os-mobile.png",
   heroBrandMobile: "./assets/hero-brand-mobile.png",
   heroOsMobile: "./assets/hero-os-mobile.png",
 

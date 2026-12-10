@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZITDA 짓다 | 로컬 파트너스 위에서 초니치 브랜드를 짓는 AI 브랜드 하우스</title>
-  <meta name="description" content="농가, 6차산업 가공소, 로컬크리에이터의 원물과 설비를 짓다 파트너스로 묶고 AI 에이전트가 초니치 로컬 브랜드를 설계·운영하는 브랜드 하우스입니다.">
+  <title>ZITDA 짓다 | 농가는 원물을 짓고, AI는 브랜드를 짓다</title>
+  <meta name="description" content="지원 종료 후 성장이 멈춘 농촌 브랜드와 현지 농가를 키우는 AI 로컬 브랜드 성장 OS. 선불 0원 매출 쉐어 기반으로 4대 멀티 AI 에이전트가 니치 발굴부터 가공소 연결, 브랜딩, 판매, 데이터 플라이휠까지 운영합니다.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,9 @@
 
       <nav class="header-nav" aria-label="주요 섹션 이동">
         <a href="#problem">현장의 문제</a>
-        <a href="#structure">작동 구조</a>
+        <a href="#structure">3단계 구조</a>
         <a href="#concepts">초니치 컨셉</a>
+        <a href="#process">4대 에이전트·RS</a>
         <a href="#team">팀 종지</a>
       </nav>
 
@@ -37,55 +38,310 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero: 인터랙티브 마우스/터치 분할 커튼 -->
-    <section class="hero" id="hero" aria-label="브랜드 표면과 짓다 OS 비교 히어로">
+    <!-- Hero: 풀스크린 마우스 추적·드래그 분할 커튼 (THE BRAND / 살아 움직이는 로컬 상생 OS) -->
+    <section class="hero" id="hero" aria-label="브랜드 표면과 짓다 로컬 상생 OS 비교 히어로">
       <div class="hero-stage" data-curtain-stage>
-        <!-- Layer B (하단/우측): ZITDA OS X-Ray -->
-        <div class="hero-layer hero-layer-os" aria-hidden="true">
-          <picture class="hero-media">
-            <source media="(max-width: 767px)" srcset="./assets/hero-os-mobile.png">
-            <img
-              src="./assets/hero-os-desktop.png"
-              data-config-src="heroOs"
-              alt="짓다 에이전트 OS 및 로컬 파트너스 설계 청사진"
-              width="1440"
-              height="900"
-              fetchpriority="high"
+
+        <!-- Layer B (하단 전체): ZITDA OS 로컬 상생형 라이브 시스템 -->
+        <div class="hero-layer hero-layer-os">
+          <div class="hero-os-backdrop" data-os-parallax aria-hidden="true">
+            <picture class="hero-media">
+              <source media="(max-width: 767px)" srcset="./assets/hero-os-mobile.png">
+              <img
+                src="./assets/hero-os-mobile.png"
+                data-config-src="heroOs"
+                alt="제주 돌담 농가와 6차산업 가공소를 잇는 짓다 로컬 상생 건축 청사진"
+                width="1408"
+                height="768"
+                fetchpriority="high"
+              >
+            </picture>
+          </div>
+          <div class="hero-os-scrim" aria-hidden="true"></div>
+
+          <!-- 우측 상단 OS 라이브 HUD 헤더 -->
+          <div class="os-hud-top">
+            <div class="os-live-pill">
+              <span class="os-live-dot" aria-hidden="true"></span>
+              <span class="os-live-label">ZITDA OS · 로컬 상생 시뮬레이션</span>
+            </div>
+            <button
+              type="button"
+              class="os-motion-toggle"
+              data-motion-toggle
+              aria-pressed="false"
+              aria-label="뒷단 시스템 애니메이션 일시정지"
             >
-          </picture>
-          <div class="hero-os-scrim"></div>
+              <span class="motion-toggle-icon" aria-hidden="true">❚❚</span>
+              <span data-motion-toggle-text>모션 일시정지</span>
+            </button>
+          </div>
 
-          <!-- ZITDA OS 마이크로 배지 -->
-          <span class="curtain-badge curtain-badge-os">ZITDA OS</span>
+          <!-- 살아 움직이는 로컬 상생형 시스템 SVG 캔버스 (Desktop) -->
+          <div class="os-live-stage" data-os-stage aria-label="농가 원물에서 가공소, 4대 AI 에이전트, 초니치 브랜드와 매출 쉐어 42% 환류로 이어지는 로컬 상생 시스템 도식">
+            <svg class="os-network-svg os-network-desktop" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="로컬 상생 OS 흐름도">
+              <defs>
+                <radialGradient id="osCoreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#48A85B" stop-opacity="0.28"/>
+                  <stop offset="65%" stop-color="#26462B" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#0E120F" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="conduitOchre" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#E09450" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#58B368" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="conduitMoss" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#58B368" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#E8E4D9" stop-opacity="0.85"/>
+                </linearGradient>
+                <linearGradient id="returnOchre" x1="100%" y1="0%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#E09450" stop-opacity="0.95"/>
+                  <stop offset="50%" stop-color="#D97236" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#E09450" stop-opacity="0.95"/>
+                </linearGradient>
+                <linearGradient id="returnMoss" x1="100%" y1="0%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#7EE08E" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#58B368" stop-opacity="0.95"/>
+                </linearGradient>
 
-          <!-- 1줄 공간 핀 딱 3개 -->
-          <div class="os-pins">
-            <div class="os-pin os-pin-1" data-pin-x="58" data-pin-y="56">
-              <span class="os-pin-dot" aria-hidden="true"></span>
-              <span>구좌 농가 · 원물</span>
-            </div>
-            <div class="os-pin os-pin-2" data-pin-x="77" data-pin-y="41">
-              <span class="os-pin-dot" aria-hidden="true"></span>
-              <span>6차 가공소 · OEM</span>
-            </div>
-            <div class="os-pin os-pin-3" data-pin-x="62" data-pin-y="63">
-              <span class="os-pin-dot" aria-hidden="true"></span>
-              <span>ZITDA AGENT OS</span>
+                <!-- Motion Paths -->
+                <path id="path-farm-core" d="M 332 114 C 455 114, 495 215, 585 232"/>
+                <path id="path-oem-core" d="M 332 246 C 440 246, 495 246, 582 246"/>
+                <path id="path-creator-core" d="M 332 378 C 455 378, 495 276, 585 260"/>
+
+                <path id="path-core-brand1" d="M 762 222 C 835 200, 865 98, 926 98"/>
+                <path id="path-core-brand2" d="M 766 238 C 835 230, 865 196, 926 196"/>
+                <path id="path-core-brand3" d="M 766 256 C 835 264, 865 294, 926 294"/>
+                <path id="path-core-brand4" d="M 762 272 C 835 294, 865 392, 926 392"/>
+
+                <path id="path-flywheel-top" d="M 1038 66 C 1038 14, 675 14, 675 118"/>
+                <path id="path-symbiosis-bottom" d="M 1038 424 C 1038 484, 195 484, 195 416"/>
+              </defs>
+
+              <!-- 좌측 파트너 연결 수직 스파인 -->
+              <line class="os-spine" x1="196" y1="146" x2="196" y2="344"/>
+
+              <!-- 정적 베이스 도관 -->
+              <g class="os-conduits-base">
+                <use href="#path-farm-core" class="os-path-base"/>
+                <use href="#path-oem-core" class="os-path-base"/>
+                <use href="#path-creator-core" class="os-path-base"/>
+                <use href="#path-core-brand1" class="os-path-base"/>
+                <use href="#path-core-brand2" class="os-path-base"/>
+                <use href="#path-core-brand3" class="os-path-base"/>
+                <use href="#path-core-brand4" class="os-path-base"/>
+                <use href="#path-flywheel-top" class="os-path-base os-path-return-base"/>
+                <use href="#path-symbiosis-bottom" class="os-path-base os-path-return-base"/>
+              </g>
+
+              <!-- 애니메이션 흐르는 데이터·상생 스트림 -->
+              <g class="os-conduits-flow">
+                <use href="#path-farm-core" class="os-flow-line os-flow-ochre" data-stage-link="0"/>
+                <use href="#path-oem-core" class="os-flow-line os-flow-ochre" data-stage-link="1"/>
+                <use href="#path-creator-core" class="os-flow-line os-flow-ochre" data-stage-link="0"/>
+
+                <use href="#path-core-brand1" class="os-flow-line os-flow-moss" data-stage-link="2"/>
+                <use href="#path-core-brand2" class="os-flow-line os-flow-moss" data-stage-link="2"/>
+                <use href="#path-core-brand3" class="os-flow-line os-flow-moss" data-stage-link="3"/>
+                <use href="#path-core-brand4" class="os-flow-line os-flow-moss" data-stage-link="3"/>
+
+                <use href="#path-flywheel-top" class="os-flow-line os-flow-return-moss" data-stage-link="4"/>
+                <use href="#path-symbiosis-bottom" class="os-flow-line os-flow-return-ochre" data-stage-link="4"/>
+              </g>
+
+              <!-- 경로를 따라 이동하는 발광 패킷 (음수 begin으로 첫 프레임부터 전 구간 살아 움직임) -->
+              <g class="os-packets">
+                <circle class="os-packet os-packet-ochre" r="4">
+                  <animateMotion dur="3.4s" begin="-0.4s" repeatCount="indefinite"><mpath href="#path-farm-core"/></animateMotion>
+                </circle>
+                <circle class="os-packet os-packet-ochre" r="4">
+                  <animateMotion dur="3.0s" begin="-1.6s" repeatCount="indefinite"><mpath href="#path-oem-core"/></animateMotion>
+                </circle>
+                <circle class="os-packet os-packet-light" r="3.5">
+                  <animateMotion dur="3.6s" begin="-2.2s" repeatCount="indefinite"><mpath href="#path-creator-core"/></animateMotion>
+                </circle>
+
+                <circle class="os-packet os-packet-moss" r="3.8">
+                  <animateMotion dur="2.8s" begin="-0.5s" repeatCount="indefinite"><mpath href="#path-core-brand1"/></animateMotion>
+                </circle>
+                <circle class="os-packet os-packet-moss" r="3.8">
+                  <animateMotion dur="2.6s" begin="-1.2s" repeatCount="indefinite"><mpath href="#path-core-brand2"/></animateMotion>
+                </circle>
+                <circle class="os-packet os-packet-moss" r="3.8">
+                  <animateMotion dur="2.9s" begin="-1.9s" repeatCount="indefinite"><mpath href="#path-core-brand3"/></animateMotion>
+                </circle>
+                <circle class="os-packet os-packet-moss" r="3.8">
+                  <animateMotion dur="3.1s" begin="-0.9s" repeatCount="indefinite"><mpath href="#path-core-brand4"/></animateMotion>
+                </circle>
+
+                <!-- 플라이휠 데이터 환류 패킷 (우 → 중앙 코어) -->
+                <circle class="os-packet os-packet-moss" r="4.2">
+                  <animateMotion dur="4.2s" begin="-0.6s" repeatCount="indefinite"><mpath href="#path-flywheel-top"/></animateMotion>
+                </circle>
+                <circle class="os-packet os-packet-moss" r="3">
+                  <animateMotion dur="4.2s" begin="-2.7s" repeatCount="indefinite"><mpath href="#path-flywheel-top"/></animateMotion>
+                </circle>
+
+                <!-- 로컬 상생 정산 42% 환류 패킷 (우 → 좌 산지 농가·가공소) -->
+                <circle class="os-packet os-packet-ochre" r="4.5">
+                  <animateMotion dur="5.6s" begin="-1.2s" repeatCount="indefinite"><mpath href="#path-symbiosis-bottom"/></animateMotion>
+                </circle>
+                <circle class="os-packet os-packet-ochre" r="3.2">
+                  <animateMotion dur="5.6s" begin="-4.0s" repeatCount="indefinite"><mpath href="#path-symbiosis-bottom"/></animateMotion>
+                </circle>
+              </g>
+
+              <!-- 상단·하단 순환 루프 레이블 -->
+              <g class="os-arc-labels">
+                <rect x="698" y="8" width="328" height="24" rx="4" class="os-arc-pill"/>
+                <text x="862" y="24" text-anchor="middle" class="os-arc-text os-arc-text-moss">데이터 플라이휠 · 판매·광고·리뷰 → 다음 브랜드 초기값</text>
+
+                <rect x="404" y="464" width="392" height="24" rx="4" class="os-arc-pill os-arc-pill-ochre"/>
+                <text x="600" y="480" text-anchor="middle" class="os-arc-text os-arc-text-ochre">로컬 상생 환류 · 선불 0원 · 파트너 매출 쉐어 42% 정산</text>
+              </g>
+
+              <!-- 좌측 컬럼: 제주 로컬 파트너 생태계 (커튼을 왼쪽으로 밀면 전체 전개) -->
+              <g class="os-node-group" data-node-stage="0">
+                <rect x="52" y="76" width="280" height="76" rx="8" class="os-node-box"/>
+                <circle cx="74" cy="102" r="4.5" class="os-node-dot dot-ochre"/>
+                <text x="88" y="106" class="os-node-kicker">PARTNER 01 · 산지 농가</text>
+                <text x="70" y="128" class="os-node-title">구좌 당근 · 성산 무 · 대정 마늘</text>
+                <text x="70" y="143" class="os-node-sub">비상품 원물(당근 26%·무 22%) 고부가가치화</text>
+              </g>
+
+              <g class="os-node-group" data-node-stage="1">
+                <rect x="52" y="208" width="280" height="76" rx="8" class="os-node-box"/>
+                <circle cx="74" cy="234" r="4.5" class="os-node-dot dot-moss"/>
+                <text x="88" y="238" class="os-node-kicker">PARTNER 02 · 6차 가공소 · OEM</text>
+                <text x="70" y="260" class="os-node-title">HACCP 인증 유휴 제조 설비</text>
+                <text x="70" y="275" class="os-node-sub">공장 신설 0원 · 퓨레·건조·절임·착즙 매칭</text>
+              </g>
+
+              <g class="os-node-group" data-node-stage="0">
+                <rect x="52" y="340" width="280" height="76" rx="8" class="os-node-box"/>
+                <circle cx="74" cy="366" r="4.5" class="os-node-dot dot-light"/>
+                <text x="88" y="370" class="os-node-kicker">PARTNER 03 · 크리에이터 · 축제</text>
+                <text x="70" y="392" class="os-node-title">지원 종료 브랜드 · 지역 축제 QR</text>
+                <text x="70" y="407" class="os-node-sub">3일 축제를 365일 상시 구독·팬덤으로 연결</text>
+              </g>
+
+              <!-- 중앙-우측 허브: ZITDA AI 로컬 브랜드 성장 OS 코어 (초기 48% 분할에서 즉시 가시) -->
+              <g class="os-core" transform="translate(675, 246)">
+                <circle r="134" fill="url(#osCoreGlow)"/>
+                <circle r="118" class="os-ring os-ring-outer"/>
+                <circle r="92" class="os-ring os-ring-mid"/>
+                <circle r="76" class="os-ring-pulse"/>
+                <circle r="66" class="os-core-plate"/>
+
+                <!-- 궤도 에이전트 도트 (중간 링과 함께 회전) -->
+                <g class="os-orbit-group">
+                  <circle cx="0" cy="-92" r="4" class="os-orbit-dot dot-moss"/>
+                  <circle cx="80" cy="46" r="4" class="os-orbit-dot dot-ochre"/>
+                  <circle cx="-80" cy="46" r="3.5" class="os-orbit-dot dot-light"/>
+                </g>
+
+                <text y="-14" text-anchor="middle" class="os-core-kicker">ZITDA ENGINE</text>
+                <text y="8" text-anchor="middle" class="os-core-title">AI 브랜드 OS</text>
+                <text y="28" text-anchor="middle" class="os-core-sub">4대 에이전트 · HITL 검수</text>
+              </g>
+
+              <!-- 우측 컬럼: 4대 초니치 로컬 브랜드 분화 (초기 48% 분할에서 즉시 가시) -->
+              <g class="os-node-group os-brand-node" data-node-stage="2">
+                <rect x="926" y="66" width="224" height="64" rx="7" class="os-node-box os-brand-box"/>
+                <text x="942" y="90" class="os-node-kicker os-kicker-ochre">NICHE 01 · 구좌 당근</text>
+                <text x="942" y="111" class="os-brand-name">아이용 무첨가 당근 퓨레</text>
+              </g>
+
+              <g class="os-node-group os-brand-node" data-node-stage="2">
+                <rect x="926" y="164" width="224" height="64" rx="7" class="os-node-box os-brand-box"/>
+                <text x="942" y="188" class="os-node-kicker os-kicker-ochre">NICHE 02 · 구좌 파지 당근</text>
+                <text x="942" y="209" class="os-brand-name">소형견 동결건조 트릿</text>
+              </g>
+
+              <g class="os-node-group os-brand-node" data-node-stage="3">
+                <rect x="926" y="262" width="224" height="64" rx="7" class="os-node-box os-brand-box"/>
+                <text x="942" y="286" class="os-node-kicker os-kicker-moss">NICHE 03 · 대정 마늘</text>
+                <text x="942" y="307" class="os-brand-name">캠핑·1인가구 흑마늘 오일</text>
+              </g>
+
+              <g class="os-node-group os-brand-node" data-node-stage="3">
+                <rect x="926" y="360" width="224" height="64" rx="7" class="os-node-box os-brand-box"/>
+                <text x="942" y="384" class="os-node-kicker os-kicker-moss">NICHE 04 · 성산 월동무</text>
+                <text x="942" y="405" class="os-brand-name">저당 아삭 무 피클 스틱</text>
+              </g>
+            </svg>
+
+            <!-- 모바일 전용 컴팩트 로컬 상생 OS 도식 (< 768px) -->
+            <svg class="os-network-svg os-network-mobile" viewBox="0 0 360 410" preserveAspectRatio="xMidYMid meet" role="img" aria-label="모바일 로컬 상생 OS 흐름도">
+              <defs>
+                <path id="m-path-top-core" d="M 180 86 L 180 144"/>
+                <path id="m-path-core-bottom" d="M 180 264 L 180 318"/>
+                <path id="m-path-return" d="M 294 352 C 344 352, 344 52, 294 52"/>
+              </defs>
+
+              <use href="#m-path-top-core" class="os-path-base"/>
+              <use href="#m-path-core-bottom" class="os-path-base"/>
+              <use href="#m-path-return" class="os-path-base os-path-return-base"/>
+
+              <use href="#m-path-top-core" class="os-flow-line os-flow-ochre"/>
+              <use href="#m-path-core-bottom" class="os-flow-line os-flow-moss"/>
+              <use href="#m-path-return" class="os-flow-line os-flow-return-ochre"/>
+
+              <circle class="os-packet os-packet-ochre" r="4">
+                <animateMotion dur="2.2s" begin="-0.5s" repeatCount="indefinite"><mpath href="#m-path-top-core"/></animateMotion>
+              </circle>
+              <circle class="os-packet os-packet-moss" r="4">
+                <animateMotion dur="2.2s" begin="-1.3s" repeatCount="indefinite"><mpath href="#m-path-core-bottom"/></animateMotion>
+              </circle>
+              <circle class="os-packet os-packet-ochre" r="4">
+                <animateMotion dur="4.2s" begin="-1.8s" repeatCount="indefinite"><mpath href="#m-path-return"/></animateMotion>
+              </circle>
+
+              <g class="os-node-group" data-node-stage="0">
+                <rect x="66" y="18" width="228" height="68" rx="8" class="os-node-box"/>
+                <text x="180" y="42" text-anchor="middle" class="os-node-kicker os-kicker-ochre">LOCAL PARTNERS</text>
+                <text x="180" y="62" text-anchor="middle" class="os-node-title">제주 농가 · 6차 가공소 · 축제</text>
+                <text x="180" y="77" text-anchor="middle" class="os-node-sub">비규격 원물 · 유휴 설비 선불 0원 연결</text>
+              </g>
+
+              <g class="os-core" transform="translate(180, 204)">
+                <circle r="64" class="os-ring os-ring-outer"/>
+                <circle r="50" class="os-ring os-ring-mid"/>
+                <circle r="44" class="os-core-plate"/>
+                <text y="-8" text-anchor="middle" class="os-core-kicker">ZITDA OS</text>
+                <text y="10" text-anchor="middle" class="os-core-title-sm">4대 AI 에이전트</text>
+                <text y="24" text-anchor="middle" class="os-core-sub-sm">대표 최종 승인</text>
+              </g>
+
+              <g class="os-node-group" data-node-stage="2">
+                <rect x="66" y="318" width="228" height="68" rx="8" class="os-node-box os-brand-box"/>
+                <text x="180" y="342" text-anchor="middle" class="os-node-kicker os-kicker-moss">HYPER-NICHE &amp; RETURN</text>
+                <text x="180" y="362" text-anchor="middle" class="os-node-title">4대 초니치 브랜드 자율 운영</text>
+                <text x="180" y="377" text-anchor="middle" class="os-node-sub">데이터 환류 · 파트너 정산 42% 환원</text>
+              </g>
+            </svg>
+
+            <!-- 실시간 순환 에이전트 활동 피드 (정직한 시뮬레이션 라벨, 우측-하단 안전영역) -->
+            <div class="os-activity-bar" aria-live="off">
+              <span class="os-activity-tag" data-agent-badge>AGENT 01</span>
+              <span class="os-activity-title" data-agent-title>니치 발굴 · 합성 고객</span>
+              <span class="os-activity-desc" data-agent-desc>검색·후기 결핍 키워드 수집 및 가상 고객 1,000명 시뮬레이션</span>
             </div>
           </div>
         </div>
 
-        <!-- Layer A (상단/좌측): THE BRAND 표면 (clip-path로 분할) -->
+        <!-- Layer A (상단/좌측): THE BRAND 표면 (clip-path로 좌우 분할) -->
         <div class="hero-layer hero-layer-brand" data-curtain-overlay>
           <div class="hero-media" data-hero-brand-media>
             <picture class="hero-picture">
               <source media="(max-width: 767px)" srcset="./assets/hero-brand-mobile.png">
               <img
+                class="hero-brand-img"
                 src="./assets/hero-brand-desktop.png"
                 data-config-src="heroBrand"
                 alt="제주 구좌 당근과 대정 마늘로 제작된 로컬 브랜드 패키지 스튜디오 컷"
-                width="1440"
-                height="900"
+                width="1408"
+                height="768"
                 fetchpriority="high"
               >
             </picture>
@@ -93,41 +349,40 @@
           <span class="curtain-badge curtain-badge-brand">THE BRAND</span>
         </div>
 
-        <!-- 하단 다크 그라디언트 스크림 (양쪽 레이어 위, 헤드라인/CTA 아래) -->
+        <!-- 하단 다크 그라디언트 스크림 (하단 텍스트 가독성 확보, 상·중단 비주얼 방해 최소화) -->
         <div class="hero-bottom-scrim" aria-hidden="true"></div>
 
-        <!-- 분할 헤어라인 및 드래그 핸들 -->
-        <div class="curtain-divider" data-curtain-divider>
-          <button
-            type="button"
-            class="curtain-handle"
-            data-curtain-handle
-            role="slider"
-            aria-label="브랜드 표면과 짓다 OS 비교 커튼 위치 조절"
-            aria-valuemin="12"
-            aria-valuemax="88"
-            aria-valuenow="50"
-          >
-            <svg class="handle-icon-desktop" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M5.5 6L2.5 9L5.5 12M12.5 6L15.5 9L12.5 12M3 9H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <svg class="handle-icon-mobile" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M6 5.5L9 2.5L12 5.5M6 12.5L9 15.5L12 12.5M9 3V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
+        <!-- 버튼 없는 클린 스캔 헤어라인 (마우스 이동·드래그 추적, 키보드 포커스 전용 슬라이더) -->
+        <div
+          class="curtain-divider"
+          data-curtain-divider
+          role="slider"
+          tabindex="0"
+          aria-label="브랜드 표면과 짓다 로컬 상생 OS 비교 위치 조절 (좌우 방향키 지원)"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="48"
+        >
+          <span class="curtain-edge-sheen" aria-hidden="true"></span>
         </div>
+
+        <!-- 초기 1회 탐색 힌트 (커서 이동 또는 드래그 시 자동 페이드아웃) -->
+        <p class="curtain-cue" data-curtain-cue aria-hidden="true">
+          <span class="cue-desktop">커서를 움직이거나 드래그해 뒷단 로컬 상생 OS를 확인하세요</span>
+          <span class="cue-mobile">좌우로 드래그해 뒷단 로컬 상생 OS를 확인하세요</span>
+        </p>
 
         <!-- 하단 카피 (미니멀 구성) -->
         <div class="hero-copy-wrap">
           <div class="hero-copy">
             <h1 class="hero-title">
-              잘 만든 로컬 브랜드 뒤엔,<br>
-              농촌과 짓다가 있습니다.
+              농가는 원물을 짓고,<br>
+              AI는 브랜드를 짓다.
             </h1>
-            <p class="hero-subtitle">로컬 파트너스 위에서 초니치 브랜드를 짓는 AI 브랜드 하우스</p>
+            <p class="hero-subtitle">지원 종료 후 성장이 멈춘 농촌 브랜드와 현지 농가를 키우는 AI 로컬 브랜드 성장 OS</p>
             <div class="hero-actions">
               <a class="btn-primary-light" href="#partner">파트너 협업 문의</a>
-              <a class="btn-ghost-link" href="#structure">작동 구조 보기 ↓</a>
+              <a class="btn-ghost-link" href="#structure">작동 구조 보기</a>
             </div>
           </div>
         </div>
@@ -137,58 +392,59 @@
     <!-- 01 · 현장의 문제 -->
     <section class="section section-problem" id="problem" aria-labelledby="problem-heading">
       <div class="container">
-        <div class="section-header-compact">
+        <div class="section-header-compact reveal">
           <p class="section-index">01 · FIELD REALITY</p>
-          <h2 id="problem-heading" class="section-title">제품은 이미 있습니다. 팔 구조가 없을 뿐입니다.</h2>
+          <h2 id="problem-heading" class="section-title">제품은 이미 있습니다. 끝까지 팔 구조가 없을 뿐입니다.</h2>
         </div>
 
         <div class="problem-grid">
-          <article class="problem-cell">
+          <article class="problem-cell reveal">
             <p class="problem-stat">84.8%</p>
-            <h3 class="problem-label">지원 종료 후 성장 정체</h3>
-            <p class="problem-desc">제주 로컬크리에이터 555개사 조사에서 10곳 중 8곳 이상이 지원사업이 끝난 뒤 후속 연결 없이 성장이 멈춘 경험을 보고했습니다.</p>
+            <h3 class="problem-label">지원 종료 후 운영 공백</h3>
+            <p class="problem-desc">지원사업 경험이 있는 제주 로컬크리에이터 92명 중 84.8%가 종료 후 지원 공백을 겪었고, 업력 5~7년 차 로컬 기업의 62%가 여전히 기반 마련 단계에 머물러 있습니다.</p>
           </article>
 
-          <article class="problem-cell">
-            <p class="problem-stat">32.2%</p>
-            <h3 class="problem-label">생산자 최대 애로 '판매'</h3>
-            <p class="problem-desc">마케팅(17.8%)과 판로 개척(14.4%)이 가장 큰 벽이며, 소상공인의 69%가 AI 도입 자체에 시간과 인력의 부담을 느낍니다.</p>
+          <article class="problem-cell reveal">
+            <p class="problem-stat">51.3% · 24.6%</p>
+            <h3 class="problem-label">고령화와 판로 개척 병목</h3>
+            <p class="problem-desc">농가 인구의 51.3%가 65세 이상이며 농촌융복합 경영체 1순위 경영 애로는 판로 개척(24.6%)입니다. 36.3%가 SNS·홈페이지 운영 대행을 효과적인 지원으로 꼽았습니다.</p>
           </article>
 
-          <article class="problem-cell">
-            <p class="problem-stat">1,000만 원+</p>
-            <h3 class="problem-label">전통 브랜딩 초기 비용</h3>
-            <p class="problem-desc">월 대행료 200~300만 원이 드는 기존 구조는 연 매출 5천만 원 미만 로컬크리에이터(전체의 67%)에게 높은 진입 장벽입니다.</p>
+          <article class="problem-cell reveal">
+            <p class="problem-stat">26% · 1,000만 원+</p>
+            <h3 class="problem-label">남는 원물과 고비용 브랜딩 장벽</h3>
+            <p class="problem-desc">2024년산 제주 당근의 26%·월동무의 22%가 비상품으로 분류됩니다. 반면 초기 수천만 원·월 대행료 200~300만 원 구조는 월 1,500건 이상 팔아야 생존할 수 있습니다.</p>
           </article>
         </div>
 
-        <p class="source-note">
-          출처: 팀 종지 「로컬크리에이터·농촌 소상공인 현장 애로 실증 리서치 보고서」 (2026.12 · 공공통계 및 현장 증언 18건 기반)
+        <p class="source-note reveal">
+          출처: 제주의소리(2026), 2025 농림어업총조사, 한국농촌경제연구원, 제주 농업기술원 관측 자료 (팀 종지 2027 농촌창업 경진대회 사업신청서 정리)
         </p>
       </div>
     </section>
 
-    <!-- 02 · 짓다가 일하는 세 가지 층위 -->
+    <!-- 02 · 짓다의 3단계 상생 구조 -->
     <section class="section section-structure" id="structure" aria-labelledby="structure-heading">
       <div class="container">
-        <div class="section-header-center">
-          <h2 id="structure-heading" class="section-title-lg">짓다가 일하는 세 가지 층위.</h2>
-          <p class="section-lead">파트너는 생산에 집중하고, 브랜드 설계·제조 연결·판매·데이터 운영은 짓다가 맡습니다.</p>
+        <div class="section-header-center reveal">
+          <p class="section-index">02 · THREE-STEP GROWTH OS</p>
+          <h2 id="structure-heading" class="section-title-lg">기존 브랜드 성장부터 신규 초니치까지, 세 단계로 짓습니다.</h2>
+          <p class="section-lead">파트너는 생산과 출고에 집중하고, 니치 발굴·가공소 연결·브랜딩·축제와 온라인 마케팅은 AI가 대신 운영합니다.</p>
         </div>
 
         <div class="blueprint-grid">
-          <!-- Layer 01 -->
-          <article class="blueprint-col">
+          <!-- STEP 01 -->
+          <article class="blueprint-col reveal">
             <div class="blueprint-visual">
               <img
                 src="./assets/layer-01-partners.png"
                 data-config-layer="layer-01"
-                alt="짓다 파트너스 전개도 청사진 일러스트"
+                alt="기존 농촌 브랜드 재포지셔닝 및 판매 운영 청사진"
                 width="800"
                 height="540"
                 loading="lazy"
               >
-              <span class="layer-tag">LAYER 01</span>
+              <span class="layer-tag">STEP 01</span>
               <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M1 8V1H8 M92 1H99V8 M1 92V99H8 M92 99H99V92" fill="none" stroke="currentColor" stroke-width="1"/>
               </svg>
@@ -215,34 +471,34 @@
               </svg>
             </div>
             <div class="blueprint-body">
-              <h3 class="blueprint-title">짓다 파트너스</h3>
-              <p class="blueprint-lead">지역의 원물과 여유 설비를 하나로 묶습니다.</p>
-              <p class="blueprint-desc">농가와 6차산업 가공소, 로컬크리에이터의 자원을 단일 네트워크로 연결해 선불 부담 없는 생산 기반을 만듭니다.</p>
+              <h3 class="blueprint-title">기존 브랜드 성장</h3>
+              <p class="blueprint-lead">지원 종료 후 멈춘 브랜드를 다시 움직입니다.</p>
+              <p class="blueprint-desc">6차산업 인증 농가·가공소·로컬크리에이터의 기존 제품을 뾰족한 타깃용 서브브랜드로 재포지셔닝하고 상세페이지·숏폼·광고·CS·지역 축제 마케팅까지 AI가 대신 운영합니다.</p>
               <dl class="spec-table">
                 <div class="spec-row">
                   <dt>PARTNERS</dt>
-                  <dd>농가·6차산업 가공소·OEM·로컬크리에이터·축제/관광</dd>
+                  <dd>6차산업 가공소 · 농가 · 로컬크리에이터</dd>
                 </div>
                 <div class="spec-row">
-                  <dt>WE MANAGE</dt>
-                  <dd>파트너 역량 DB (설비·인증·최소 생산량·여유 가동)</dd>
+                  <dt>MODEL</dt>
+                  <dd>선불 0원 매출 쉐어(RS) · 파트너는 생산·출고 집중</dd>
                 </div>
               </dl>
             </div>
           </article>
 
-          <!-- Layer 02 -->
-          <article class="blueprint-col">
+          <!-- STEP 02 -->
+          <article class="blueprint-col reveal">
             <div class="blueprint-visual">
               <img
                 src="./assets/layer-02-os.png"
                 data-config-layer="layer-02"
-                alt="AI 브랜드 OS 패키지 설계 청사진 일러스트"
+                alt="가공소 유휴 설비와 산지 원물 OEM 연결 청사진"
                 width="800"
                 height="540"
                 loading="lazy"
               >
-              <span class="layer-tag">LAYER 02</span>
+              <span class="layer-tag">STEP 02</span>
               <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M1 8V1H8 M92 1H99V8 M1 92V99H8 M92 99H99V92" fill="none" stroke="currentColor" stroke-width="1"/>
               </svg>
@@ -269,34 +525,34 @@
               </svg>
             </div>
             <div class="blueprint-body">
-              <h3 class="blueprint-title">AI 브랜드 OS</h3>
-              <p class="blueprint-lead">원물 하나를 좁은 고객 상황별 브랜드로 짓습니다.</p>
-              <p class="blueprint-desc">5개 멀티 에이전트가 니즈 탐색부터 패키지·상세페이지·숏폼·소량 테스트까지 7일 내 설계하며 대표가 최종 검수합니다.</p>
+              <h3 class="blueprint-title">공장 거점 농가 연결</h3>
+              <p class="blueprint-lead">공장 신설 없이 유휴 설비와 남는 원물을 묶습니다.</p>
+              <p class="blueprint-desc">파트너 가공소의 유휴 퓨레·건조·절임·착즙 설비에 주변 농가의 비규격 원물을 위탁·OEM으로 연결해 영업비 0원으로 공장 가동률과 농가 수익을 함께 끌어올립니다.</p>
               <dl class="spec-table">
                 <div class="spec-row">
-                  <dt>AGENTS</dt>
-                  <dd>5개 멀티 에이전트 (니치·생산·콘텐츠·그로스·리뷰)</dd>
+                  <dt>CAPEX</dt>
+                  <dd>밭 매입·공장 신설 0원 (기존 HACCP 설비 활용)</dd>
                 </div>
                 <div class="spec-row">
-                  <dt>TARGET</dt>
-                  <dd>브랜드당 7일 · 초기 50만 원 이하 목표 (대표 검수)</dd>
+                  <dt>HUBS</dt>
+                  <dd>제주 구좌(당근) · 성산(월동무) · 대정(마늘)</dd>
                 </div>
               </dl>
             </div>
           </article>
 
-          <!-- Layer 03 -->
-          <article class="blueprint-col">
+          <!-- STEP 03 -->
+          <article class="blueprint-col reveal">
             <div class="blueprint-visual">
               <img
                 src="./assets/layer-03-flywheel.png"
                 data-config-layer="layer-03"
-                alt="데이터 플라이휠 파우치 및 박스 청사진 일러스트"
+                alt="신규 초니치 브랜드 생성 및 크로스-브랜드 데이터 플라이휠 청사진"
                 width="800"
                 height="540"
                 loading="lazy"
               >
-              <span class="layer-tag">LAYER 03</span>
+              <span class="layer-tag">STEP 03</span>
               <svg class="crop-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M1 8V1H8 M92 1H99V8 M1 92V99H8 M92 99H99V92" fill="none" stroke="currentColor" stroke-width="1"/>
               </svg>
@@ -323,17 +579,17 @@
               </svg>
             </div>
             <div class="blueprint-body">
-              <h3 class="blueprint-title">데이터 플라이휠</h3>
-              <p class="blueprint-lead">브랜드가 늘수록 앞선 학습이 초기값이 됩니다.</p>
-              <p class="blueprint-desc">모든 브랜드의 판매·광고·리뷰 데이터를 공통 스키마로 쌓아 다음 브랜드의 적중률과 첫 달 ROAS를 끌어올립니다.</p>
+              <h3 class="blueprint-title">신규 초니치 · 데이터 플라이휠</h3>
+              <p class="blueprint-lead">브랜드가 늘수록 실패 비용은 줄고 속도는 빨라집니다.</p>
+              <p class="blueprint-desc">검색어·후기 속 미충족 수요로 7일·50만 원 이하 목표 신규 브랜드를 띄우고, 한 브랜드에서 얻은 타깃·문구·가격·리뷰 데이터를 다음 브랜드에 즉시 전이합니다.</p>
               <dl class="spec-table">
                 <div class="spec-row">
                   <dt>SHARED DB</dt>
-                  <dd>6대 공통 스키마 (니즈·소재·가격·리뷰→제조·역량·현장)</dd>
+                  <dd>4대 전략 DB (페르소나·CTR·가격·리뷰→제조)</dd>
                 </div>
                 <div class="spec-row">
-                  <dt>OUTCOME</dt>
-                  <dd>소량 검증 통과율 · 첫 달 ROAS 개선 목표</dd>
+                  <dt>SCALE</dt>
+                  <dd>30만 원·2주 검증 통과 브랜드 자율 운영·해외 직구</dd>
                 </div>
               </dl>
             </div>
@@ -345,8 +601,10 @@
     <!-- 03 · 초니치 브랜드 컨셉 포트폴리오 -->
     <section class="section section-concepts" id="concepts" aria-labelledby="concepts-heading">
       <div class="container">
-        <div class="section-header-center">
-          <h2 id="concepts-heading" class="section-title-lg">하나의 원물에서, 좁은 고객 상황별 브랜드를 짓습니다.</h2>
+        <div class="section-header-center reveal">
+          <p class="section-index">03 · HYPER-NICHE CONCEPTS</p>
+          <h2 id="concepts-heading" class="section-title-lg">하나의 제주 원물에서, 좁은 고객 상황별 브랜드를 짓습니다.</h2>
+          <p class="section-lead">대중 레드오션 최저가 경쟁을 피하고, 대기업이 들어오기 어려운 뾰족한 니즈마다 전용 브랜드를 설계합니다.</p>
         </div>
 
         <div class="contact-sheet-bar">
@@ -377,12 +635,12 @@
 
         <div class="concepts-grid">
           <!-- Concept 1 -->
-          <article class="concept-card">
+          <article class="concept-card reveal">
             <div class="concept-media">
               <img
                 src="./assets/concepts/carrot-puree.png"
                 data-config-concept="carrot-puree"
-                alt="구좌 비규격 당근 기반 아이·가족용 무첨가 당근 스틱 퓨레 패키지 시안"
+                alt="구좌 비규격 당근 기반 아이·가족용 무첨가 달콤 당근 스틱 퓨레 패키지 시안"
                 width="640"
                 height="480"
                 loading="lazy"
@@ -390,20 +648,20 @@
             </div>
             <div class="concept-body">
               <span class="material-chip chip-clay">구좌 비규격 당근</span>
-              <h3 class="concept-title">아이·가족용 무첨가 당근 스틱 퓨레</h3>
-              <p class="concept-meta">10포 28,000원 목표 · 정기구독</p>
-              <p class="concept-oem">퓨레 가공소 매칭</p>
+              <h3 class="concept-title">아이·가족용 무첨가 달콤 당근 스틱 퓨레</h3>
+              <p class="concept-meta">10포 번들 28,000원 목표 · 정기구독</p>
+              <p class="concept-oem">일반 가공식품 기준 · 퓨레 가공소 매칭</p>
               <p class="concept-sim">컨셉 시뮬레이션 · 예비창업 단계</p>
             </div>
           </article>
 
           <!-- Concept 2 -->
-          <article class="concept-card">
+          <article class="concept-card reveal">
             <div class="concept-media">
               <img
                 src="./assets/concepts/carrot-treat.png"
                 data-config-concept="carrot-treat"
-                alt="구좌 파지 당근 기반 소형견 단일원물 동결건조 트릿 패키지 시안"
+                alt="구좌 파지 당근 기반 소형견 단일원물 구좌 당근 동결건조 트릿 패키지 시안"
                 width="640"
                 height="480"
                 loading="lazy"
@@ -411,7 +669,7 @@
             </div>
             <div class="concept-body">
               <span class="material-chip chip-clay">구좌 파지 당근</span>
-              <h3 class="concept-title">소형견용 단일원물 동결건조 트릿</h3>
+              <h3 class="concept-title">소형견용 단일원물 구좌 당근 동결건조 트릿</h3>
               <p class="concept-meta">3팩 27,000원 목표 · 100% 원물</p>
               <p class="concept-oem">단미사료 등록 가공소 OEM</p>
               <p class="concept-sim">컨셉 시뮬레이션 · 예비창업 단계</p>
@@ -419,7 +677,7 @@
           </article>
 
           <!-- Concept 3 -->
-          <article class="concept-card">
+          <article class="concept-card reveal">
             <div class="concept-media">
               <img
                 src="./assets/concepts/garlic-oil.png"
@@ -433,14 +691,14 @@
             <div class="concept-body">
               <span class="material-chip chip-umber">서귀포 대정 마늘</span>
               <h3 class="concept-title">캠핑·1인가구용 흑마늘 오일 파우치</h3>
-              <p class="concept-meta">12포 29,000원 목표 · 1회용 스틱</p>
-              <p class="concept-oem">가공·충진 파트너 OEM 연계</p>
+              <p class="concept-meta">12포 박스 29,000원 목표 · 1회용 스틱</p>
+              <p class="concept-oem">1회용 스틱 가공·충진 OEM 연계</p>
               <p class="concept-sim">컨셉 시뮬레이션 · 예비창업 단계</p>
             </div>
           </article>
 
           <!-- Concept 4 -->
-          <article class="concept-card">
+          <article class="concept-card reveal">
             <div class="concept-media">
               <img
                 src="./assets/concepts/radish-pickle.png"
@@ -463,105 +721,110 @@
       </div>
     </section>
 
-    <!-- 04 · 작동 방식 6단계 & 선불 0원 매출 쉐어 -->
+    <!-- 04 · 4대 멀티 AI 에이전트 & 선불 0원 매출 쉐어 -->
     <section class="section section-process" id="process" aria-labelledby="process-heading">
       <div class="container">
         <div class="process-layout">
-          <!-- 좌측 6단계 레일 -->
-          <div class="process-steps-col">
-            <p class="section-index">04 · OPERATING PROCESS</p>
-            <h2 id="process-heading" class="section-title">작게 검증하고, 검증된 브랜드만 키웁니다.</h2>
+          <!-- 좌측 4대 멀티 AI 에이전트 + 30만 원 테스트 + 3중 안전장치 -->
+          <div class="process-steps-col reveal">
+            <p class="section-index">04 · MULTI-AGENT ENGINE &amp; RISK CONTROL</p>
+            <h2 id="process-heading" class="section-title">4대 멀티 AI 에이전트가 자율 운영하고, 30만 원 테스트로 검증합니다.</h2>
 
-            <ol class="step-rail">
-              <li class="step-item">
-                <span class="step-num">01</span>
-                <div class="step-content">
-                  <h3 class="step-title">신호 수집</h3>
-                  <p class="step-desc">검색어, 커뮤니티 불만, 경쟁 리뷰, 축제·관광 현장 반응 데이터 수집</p>
-                </div>
+            <ol class="step-rail" data-step-rail>
+              <li class="step-item is-active" data-step-item="0">
+                <button type="button" class="step-trigger" aria-expanded="true">
+                  <span class="step-num">AGENT 01</span>
+                  <div class="step-content">
+                    <h3 class="step-title">니치 발굴 · 합성 고객</h3>
+                    <p class="step-desc">네이버·쿠팡·SNS 결핍 키워드 크롤링과 가상 고객 1,000명 시뮬레이션으로 '합성·실제 구매자 페르소나 DB'를 축적합니다.</p>
+                  </div>
+                </button>
               </li>
-              <li class="step-item">
-                <span class="step-num">02</span>
-                <div class="step-content">
-                  <h3 class="step-title">니즈 정의</h3>
-                  <p class="step-desc">"누가, 어떤 상황에서, 무엇이 불편한가"를 단일 초니치 문장으로 정의</p>
-                </div>
+              <li class="step-item" data-step-item="1">
+                <button type="button" class="step-trigger" aria-expanded="false">
+                  <span class="step-num">AGENT 02</span>
+                  <div class="step-content">
+                    <h3 class="step-title">브랜드 · 스토어 빌더</h3>
+                    <p class="step-desc">7일·50만 원 이하 목표로 패키지 라벨 시안·상세페이지·숏폼 20종을 제작하고 스마트스토어·쿠팡·자사몰에 자동 등록합니다.</p>
+                  </div>
+                </button>
               </li>
-              <li class="step-item">
-                <span class="step-num">03</span>
-                <div class="step-content">
-                  <h3 class="step-title">원물·설비 매칭</h3>
-                  <p class="step-desc">파트너 역량 DB에서 비규격 포함 원물·가공 방식·인증·최소 생산량 매칭</p>
-                </div>
+              <li class="step-item" data-step-item="2">
+                <button type="button" class="step-trigger" aria-expanded="false">
+                  <span class="step-num">AGENT 03</span>
+                  <div class="step-content">
+                    <h3 class="step-title">자율 그로스 · 30만 원 테스트</h3>
+                    <p class="step-desc">사전 재고 0원·2주 30만 원 소액 A/B 테스트(CTR 1.5% · 장바구니 3% 기준)로 하위 70% 소재를 자동 중단하고 검증된 상위 30%에 집중합니다.</p>
+                  </div>
+                </button>
               </li>
-              <li class="step-item">
-                <span class="step-num">04</span>
-                <div class="step-content">
-                  <h3 class="step-title">브랜드 설계</h3>
-                  <p class="step-desc">네이밍·패키지·상세페이지·숏폼 제작 후 합성 고객 시뮬레이션으로 선별</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-num">05</span>
-                <div class="step-content">
-                  <h3 class="step-title">소량 검증 (30만 원 킬스위치)</h3>
-                  <p class="step-desc">파트너 완제품·소량 라벨로 2주 30만 원 테스트 (CTR 1.5% · 장바구니 3% 기준)</p>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-num">06</span>
-                <div class="step-content">
-                  <h3 class="step-title">확장 또는 데이터 기록 후 정리</h3>
-                  <p class="step-desc">기준 통과 시 전용 OEM 확장, 미달 시 정리 후 결과를 공통 DB에 자산화</p>
-                </div>
+              <li class="step-item" data-step-item="3">
+                <button type="button" class="step-trigger" aria-expanded="false">
+                  <span class="step-num">AGENT 04</span>
+                  <div class="step-content">
+                    <h3 class="step-title">리뷰 개선 · 글로벌 확장</h3>
+                    <p class="step-desc">리뷰·CS 감성 분석을 다음 생산 배치 스펙에 반영하고, 소진 주기(D+21) 맞춤 리타겟팅 및 검증 브랜드의 큐텐 재팬·아마존 US 현지화를 추진합니다.</p>
+                  </div>
+                </button>
               </li>
             </ol>
+
+            <div class="hitl-box">
+              <p class="hitl-kicker">3중 품질·법규 안전장치 &amp; 휴먼-인-더-루프(HITL)</p>
+              <p class="hitl-desc">① HACCP·6차산업 인증 가공소 우선 선별 · ② 별점 3점 이하 2건 연속 품질 조기 경보 및 복수 파트너 백업망 · ③ 식품표시광고법·건강기능식품 오인 표현 자동 필터링 후 대표 최종 승인 배포</p>
+            </div>
           </div>
 
           <!-- 우측 다크 카드: 선불 0원 RS -->
-          <aside class="rs-card" aria-labelledby="rs-heading">
+          <aside class="rs-card reveal" aria-labelledby="rs-heading" data-rs-card>
             <p class="rs-eyebrow">TRANSPARENT RS · 객단가 28,000원 기준 팀 시뮬레이션</p>
             <h3 id="rs-heading" class="rs-title">파트너 선불 비용 0원</h3>
-            <p class="rs-lead">전통 브랜딩·대행 1년차 약 4,600만 원 대비 초기 부담을 없애고 팔린 만큼 정산합니다.</p>
+            <p class="rs-lead">실제 판매가 발생한 경우에만 수익을 나누는 매출 쉐어(RS) 구조로, 초기 브랜딩·마케팅 부담을 없앱니다.</p>
 
             <div class="rs-divider" aria-hidden="true"></div>
 
             <p class="rs-sublabel">주문 1건당 배분 구조 (28,000원 · 팀 시뮬레이션)</p>
 
-            <div class="rs-bar" role="img" aria-label="파트너 정산 42%, 산지 물류 및 PG 19%, 퍼포먼스 광고 20%, 짓다 공헌이익 19%">
-              <span class="rs-seg rs-seg-partner" style="width: 42%"></span>
-              <span class="rs-seg rs-seg-logistics" style="width: 19%"></span>
-              <span class="rs-seg rs-seg-ads" style="width: 20%"></span>
-              <span class="rs-seg rs-seg-zitda" style="width: 19%"></span>
+            <div class="rs-bar" role="img" aria-label="파트너 정산 42%, 산지 물류 및 채널·PG 19%, AI 퍼포먼스 광고 20%, 짓다 공헌이익 19%">
+              <span class="rs-seg rs-seg-partner" data-rs-seg="partner" style="--seg-w: 42%"></span>
+              <span class="rs-seg rs-seg-logistics" data-rs-seg="logistics" style="--seg-w: 19%"></span>
+              <span class="rs-seg rs-seg-ads" data-rs-seg="ads" style="--seg-w: 20%"></span>
+              <span class="rs-seg rs-seg-zitda" data-rs-seg="zitda" style="--seg-w: 19%"></span>
             </div>
 
             <ul class="rs-legend">
-              <li>
+              <li data-rs-legend="partner">
                 <span class="legend-swatch swatch-partner" aria-hidden="true"></span>
-                <span>파트너 정산 42% (11,760원)</span>
+                <span>농가·가공소 정산 42% (11,760원)</span>
               </li>
-              <li>
+              <li data-rs-legend="logistics">
                 <span class="legend-swatch swatch-logistics" aria-hidden="true"></span>
-                <span>산지 물류·PG 19% (5,320원)</span>
+                <span>산지 물류 11% · PG/채널 8% (5,320원)</span>
               </li>
-              <li>
+              <li data-rs-legend="ads">
                 <span class="legend-swatch swatch-ads" aria-hidden="true"></span>
-                <span>퍼포먼스 광고 20% (5,600원)</span>
+                <span>AI 퍼포먼스 광고 20% (5,600원)</span>
               </li>
-              <li>
+              <li data-rs-legend="zitda">
                 <span class="legend-swatch swatch-zitda" aria-hidden="true"></span>
                 <span>짓다 공헌이익 19% (5,320원)</span>
               </li>
             </ul>
 
             <div class="rs-highlight">
-              <p class="rs-highlight-title">브랜드 1개 월 300건 (월 GMV 840만 원) 안정기 목표</p>
-              <p class="rs-highlight-desc">파트너 월 정산 약 353만 원 · 연 약 4,200만 원 (팀 시뮬레이션)</p>
+              <p class="rs-highlight-title">브랜드당 월 300건 (월 GMV 840만 원) 흑자 구조 목표</p>
+              <p class="rs-highlight-desc">전통 브랜딩(월 1,500건 BEP) 대비 1/5 규모 · 연 GMV 1억 원 · 월 공헌이익 +159.6만 원 목표 (팀 시뮬레이션)</p>
             </div>
 
-            <p class="rs-safety">
-              품질·법규 안전장치: HACCP·6차산업 인증 가공소 우선 · 식품표시광고법 자동 필터링 · 대표 최종 승인
-            </p>
+            <div class="roas-ramp">
+              <p class="roas-ramp-label">공유 데이터 전이 ROAS 램프업 시뮬레이션</p>
+              <div class="roas-steps">
+                <span>1개월차 250%</span>
+                <span>2개월차 350%</span>
+                <span>3개월차 500%</span>
+                <span class="roas-accent">5호+ 첫 달 420%+</span>
+              </div>
+            </div>
           </aside>
         </div>
       </div>
@@ -571,21 +834,21 @@
     <section class="section section-partner" id="partner" aria-labelledby="partner-heading">
       <div class="container">
         <div class="partner-grid">
-          <div class="partner-copy">
+          <div class="partner-copy reveal">
             <p class="section-index">05 · PARTNER RECRUITMENT</p>
-            <h2 id="partner-heading" class="section-title">생산에 집중하세요. 브랜드와 판매는 짓다가 짓습니다.</h2>
-            <p class="partner-desc">제주 구좌·성산·대정을 1호 거점으로 농가, 가공소, 로컬크리에이터, 축제·관광 파트너와 함께합니다.</p>
+            <h2 id="partner-heading" class="section-title">생산과 출고에 집중하세요. 브랜드와 판매는 짓다가 짓습니다.</h2>
+            <p class="partner-desc">제주 구좌읍(1순위)·성산읍(2순위)·대정읍(3순위)을 1호 거점으로 6차산업 인증 가공소, 산지 농가, 로컬크리에이터, 지역 축제·체험 파트너와 함께합니다. 3일짜리 축제를 365일 상시 커머스·팬덤으로 확장합니다.</p>
 
             <div class="partner-chips" role="group" aria-label="파트너 유형 선택">
-              <button type="button" class="partner-chip" data-partner-chip="농가·작목반" aria-pressed="false">농가·작목반</button>
               <button type="button" class="partner-chip" data-partner-chip="6차산업 가공소·OEM" aria-pressed="false">6차산업 가공소·OEM</button>
-              <button type="button" class="partner-chip" data-partner-chip="로컬크리에이터" aria-pressed="false">로컬크리에이터</button>
-              <button type="button" class="partner-chip" data-partner-chip="포장·물류 업체" aria-pressed="false">포장·물류 업체</button>
-              <button type="button" class="partner-chip" data-partner-chip="축제·관광·지자체" aria-pressed="false">축제·관광·지자체</button>
+              <button type="button" class="partner-chip" data-partner-chip="산지 농가·작목반" aria-pressed="false">산지 농가·작목반</button>
+              <button type="button" class="partner-chip" data-partner-chip="로컬크리에이터 (지원 졸업)" aria-pressed="false">로컬크리에이터 (지원 졸업)</button>
+              <button type="button" class="partner-chip" data-partner-chip="지역 축제·농촌 체험" aria-pressed="false">지역 축제·농촌 체험</button>
+              <button type="button" class="partner-chip" data-partner-chip="지자체·유관 기관" aria-pressed="false">지자체·유관 기관</button>
             </div>
           </div>
 
-          <div class="partner-form-card">
+          <div class="partner-form-card reveal">
             <h3 class="form-card-title">파트너 협업 문의</h3>
             <form class="partner-form" id="partner-form" novalidate>
               <div class="form-field">
@@ -611,12 +874,12 @@
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="partner-resource">보유 원물 또는 가공 설비 한 줄 소개</label>
+                <label class="form-label" for="partner-resource">보유 원물·기존 제품 또는 가공 설비 한 줄 소개</label>
                 <input
                   id="partner-resource"
                   name="resource"
                   type="text"
-                  placeholder="예: 비규격 당근 월 2톤 / 동결건조 설비 보유"
+                  placeholder="예: 비규격 당근 월 2톤 / HACCP 퓨레·건조 설비 보유"
                   required
                 >
               </div>
@@ -642,41 +905,41 @@
 
         <hr class="section-rule">
 
-        <!-- 06 · 팀 종지 & 2027-2029 로드맵 -->
+        <!-- 06 · 팀 종지 & 2027-2029 목표 로드맵 -->
         <div class="team-block" id="team" aria-labelledby="team-heading">
           <p class="section-index">06 · TEAM JONGJI &amp; ROADMAP</p>
           <h2 id="team-heading" class="section-title">팀 종지 (Team Jongji)</h2>
 
           <div class="team-grid">
-            <article class="team-card">
+            <article class="team-card reveal">
               <div class="team-card-head">
                 <h3 class="team-name">홍지민</h3>
                 <span class="team-role">대표 · PM &amp; 로컬 파트너십</span>
               </div>
-              <p class="team-bio">짓다 파트너스 구축(농가·가공소·크리에이터·축제 제휴), 초니치 브랜드 전략, 품질·진정성 최종 검수. 상명대 글로벌경영·컴퓨터과학, AI 공모전 수상 2회, 제주 구좌 당근 농가 10곳 현장 조사.</p>
+              <p class="team-bio">제주 6차산업 가공농가·로컬크리에이터 제휴, 초니치 브랜드 포트폴리오 전략, 품질·진정성 최종 검수(HITL). 상명대 글로벌경영·컴퓨터과학, AI 공모전 수상 2회(한국관광공사 사장상 등), 제주 구좌 당근 농가 10곳 현장 조사.</p>
             </article>
 
-            <article class="team-card">
+            <article class="team-card reveal">
               <div class="team-card-head">
                 <h3 class="team-name">한종현</h3>
                 <span class="team-role">공동창업자 · CTO &amp; AI 에이전트</span>
               </div>
-              <p class="team-bio">멀티 에이전트 브랜드 OS(LangGraph·n8n·FastAPI) 및 공통 데이터 플라이휠 구축, 합성 고객·광고·리뷰 파이프라인 개발. 제주대 경영학·컴퓨터공학, 외국계 기업 실무 경험.</p>
+              <p class="team-bio">LangGraph·n8n·FastAPI/Docker 기반 자율 브랜드 운영 OS 구축, 합성 페르소나·광고/리뷰 데이터 플라이휠 설계, 숏폼·비주얼 자동화. 제주대 경영학·컴퓨터공학(제주 로컬), 외국계 기업 5개월 근무 및 AI 에이전트·SW 개발 실무.</p>
             </article>
           </div>
 
           <div class="roadmap-strip">
-            <article class="roadmap-cell">
-              <p class="roadmap-year">2027 목표</p>
-              <p class="roadmap-desc">제주 구좌·성산·대정 1기 파트너 4곳 · 활성 브랜드 5개 · GMV 2.52억 원</p>
+            <article class="roadmap-cell reveal">
+              <p class="roadmap-year">2027 목표 (팀 추정)</p>
+              <p class="roadmap-desc">제주 구좌·성산·대정 파트너 4곳 · 활성 브랜드 5개 · GMV 2.52억 원 · 파트너 정산 1.06억 원</p>
             </article>
-            <article class="roadmap-cell">
-              <p class="roadmap-year">2028 목표</p>
-              <p class="roadmap-desc">제주+육지 파트너 10곳 · 브랜드 15개 · 해외 3개 · GMV 11.59억 원</p>
+            <article class="roadmap-cell reveal">
+              <p class="roadmap-year">2028 목표 (팀 추정)</p>
+              <p class="roadmap-desc">제주+육지 파트너 10곳 · 활성 브랜드 15개(해외 3개) · GMV 11.59억 원 · 파트너 정산 4.87억 원</p>
             </article>
-            <article class="roadmap-cell">
-              <p class="roadmap-year">2029 목표</p>
-              <p class="roadmap-desc">전국 25개 산지 파트너 · 활성 브랜드 40개 · 해외 10개 · GMV 36.29억 원</p>
+            <article class="roadmap-cell reveal">
+              <p class="roadmap-year">2029 목표 (팀 추정)</p>
+              <p class="roadmap-desc">전국 25개 산지 파트너 · 활성 브랜드 40개(해외 10개) · GMV 36.29억 원 · 3년 누적 파트너 정산 21.17억 원</p>
             </article>
           </div>
         </div>
@@ -691,10 +954,10 @@
           <span class="brand-wordmark-en">ZITDA</span>
           <span class="brand-wordmark-ko">짓다</span>
         </a>
-        <span class="footer-by">by 팀 종지 (Team Jongji)</span>
+        <span class="footer-by">by 팀 종지 (Team Jongji · 예비창업팀)</span>
       </div>
       <p class="footer-honesty">
-        본 페이지는 예비창업팀 '팀 종지'의 2027 농촌창업 경진대회 사업모델 소개 및 컨셉 시뮬레이션용 정적 페이지입니다. 기재된 단위 경제성과 연차별 목표 수치는 팀 시뮬레이션 및 추정치입니다.
+        본 페이지는 예비창업팀 '팀 종지'의 2027 농촌창업 경진대회 사업신청서 기반 소개 및 컨셉 시뮬레이션용 정적 페이지입니다. 기재된 단위 경제성, ROAS 램프업, 연차별 목표 수치는 팀 시뮬레이션 및 추정치이며 실제 매출 실적이 아닙니다.
       </p>
     </div>
   </footer>
