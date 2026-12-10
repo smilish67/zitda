@@ -4,9 +4,6 @@
   const config = window.ZITDA_CONFIG || {};
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  let userControllingHero = false;
-  let setHeroCurtainFromScroll = null;
-
   function applySiteConfig() {
     if (config.logoUrl) {
       document.querySelectorAll("[data-logo-slot]").forEach((slot) => {
@@ -20,9 +17,8 @@
     const brandMedia = document.querySelector("[data-hero-brand-media]");
     if (brandMedia && config.heroVideoUrl) {
       const video = document.createElement("video");
-      video.autoplay = true;
+      video.preload = "metadata";
       video.muted = true;
-      video.loop = true;
       video.playsInline = true;
       video.poster = config.heroBrand || "./assets/hero-brand-centered.jpg";
       video.src = config.heroVideoUrl;
@@ -48,15 +44,7 @@
     const docCards = Array.from(document.querySelectorAll(".doc-card"));
     if (!stage || !divider) return;
 
-    const HOVER_MIN = 2;
-    const HOVER_MAX = 98;
-    const DRAG_MIN = 0;
-    const DRAG_MAX = 100;
-    const LERP_FACTOR = 0.18;
-
     let currentPos = 52;
-    let targetPos = 52;
-    let rafId = null;
 
     let pointerDown = false;
     let dragLocked = false;
@@ -66,79 +54,15 @@
 
     const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
 
-    function updateRevealedCards(pos) {
-      docCards.forEach((card) => {
-        const revealAt = Number(card.dataset.revealX || 50);
-        card.classList.toggle("is-revealed", pos <= revealAt + 18);
-      });
-    }
-
     function renderPos(pos) {
-      stage.style.setProperty("--curtain-pos", `${pos.toFixed(2)}%`);
-      divider.setAttribute("aria-valuenow", String(Math.round(pos)));
-      updateRevealedCards(pos);
-    }
-
-    function updateParallax(clientX, clientY) {
-      if (reducedMotionQuery.matches) return;
-      const rect = stage.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const nx = (clientX - rect.left) / rect.width - 0.5;
-      const ny = (clientY - rect.top) / rect.height - 0.5;
-
-      stage.style.setProperty("--brand-px", `${(-nx * 10).toFixed(1)}px`);
-      stage.style.setProperty("--brand-py", `${(-ny * 8).toFixed(1)}px`);
-
-      docCards.forEach((card) => {
-        const depth = Number(card.dataset.parallaxDepth || 1);
-        card.style.setProperty("--dx", `${(-nx * 15 * depth).toFixed(1)}px`);
-        card.style.setProperty("--dy", `${(-ny * 10 * depth).toFixed(1)}px`);
+      currentPos = clamp(pos, 0, 100);
+      stage.style.setProperty("--curtain-pos", currentPos + "%");
+      divider.setAttribute("aria-valuenow", String(Math.round(currentPos)));
+      docCards.forEach(card => {
+        const distance = limit((Number(card.dataset.revealX) + 18 - currentPos) / 28);
+        card.style.setProperty("--photo-scale", (1.03 - distance * .03).toFixed(4));
       });
     }
-
-    function stepAnimation() {
-      if (reducedMotionQuery.matches) {
-        currentPos = targetPos;
-        renderPos(currentPos);
-        rafId = null;
-        return;
-      }
-
-      const diff = targetPos - currentPos;
-      if (Math.abs(diff) < 0.06) {
-        currentPos = targetPos;
-        renderPos(currentPos);
-        rafId = null;
-        return;
-      }
-
-      currentPos += diff * LERP_FACTOR;
-      renderPos(currentPos);
-      rafId = window.requestAnimationFrame(stepAnimation);
-    }
-
-    function setTarget(nextPos, { immediate = false, min = HOVER_MIN, max = HOVER_MAX } = {}) {
-      targetPos = clamp(nextPos, min, max);
-      if (immediate || reducedMotionQuery.matches) {
-        currentPos = targetPos;
-        renderPos(currentPos);
-        if (rafId) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-        return;
-      }
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(stepAnimation);
-      }
-    }
-
-    setHeroCurtainFromScroll = (progress) => {
-      if (userControllingHero || pointerDown) return;
-      // Gently glide curtain from 56% -> 26% during Page 1 scroll dwell to showcase network
-      const pos = 56 - progress * 30;
-      setTarget(pos, { immediate: reducedMotionQuery.matches, min: 15, max: 85 });
-    };
 
     function clientXToPercent(clientX) {
       const rect = stage.getBoundingClientRect();
@@ -154,7 +78,6 @@
       if (isInteractiveTarget(event.target)) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
 
-      userControllingHero = true;
       pointerDown = true;
       activePointerId = event.pointerId;
       startX = event.clientX;
@@ -168,11 +91,7 @@
         } catch (_) {
           // Ignore on synthetic events
         }
-        setTarget(clientXToPercent(event.clientX), {
-          immediate: true,
-          min: DRAG_MIN,
-          max: DRAG_MAX
-        });
+        renderPos(clientXToPercent(event.clientX));
       } else {
         dragLocked = false;
       }
@@ -199,31 +118,12 @@
         }
 
         if (dragLocked) {
-          setTarget(clientXToPercent(event.clientX), {
-            immediate: true,
-            min: DRAG_MIN,
-            max: DRAG_MAX
-          });
-          updateParallax(event.clientX, event.clientY);
+          renderPos(clientXToPercent(event.clientX));
         }
         return;
       }
-
-      if (event.pointerType === "mouse") {
-        if (isInteractiveTarget(event.target)) return;
-        userControllingHero = true;
-        setTarget(clientXToPercent(event.clientX), {
-          immediate: false,
-          min: HOVER_MIN,
-          max: HOVER_MAX
-        });
-        updateParallax(event.clientX, event.clientY);
-      }
-    });
-
-    stage.addEventListener("pointerleave", () => {
-      if (!pointerDown) {
-        userControllingHero = false;
+      if (!pointerDown && event.pointerType === "mouse" && !isInteractiveTarget(event.target)) {
+        renderPos(clamp(clientXToPercent(event.clientX), 2, 98));
       }
     });
 
@@ -251,301 +151,230 @@
       const step = event.shiftKey ? 12 : 5;
       let next = null;
       if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
-        next = targetPos - step;
+        next = currentPos - step;
       } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
-        next = targetPos + step;
+        next = currentPos + step;
       } else if (event.key === "Home") {
-        next = DRAG_MIN;
+        next = 0;
       } else if (event.key === "End") {
-        next = DRAG_MAX;
+        next = 100;
       }
 
       if (next !== null) {
         event.preventDefault();
-        userControllingHero = true;
-        setTarget(next, { immediate: true, min: DRAG_MIN, max: DRAG_MAX });
+        renderPos(next);
       }
     });
 
     renderPos(52);
   }
 
-  function animateCountUp(el) {
-    if (el.dataset.counted === "true") return;
-    el.dataset.counted = "true";
+  const limit = (value) => Math.min(1, Math.max(0, value));
 
-    const target = Number(el.dataset.countup);
-    const suffix = el.dataset.suffix || "";
-    const decimals = Number(el.dataset.decimals || 0);
-    if (Number.isNaN(target)) return;
-
-    if (reducedMotionQuery.matches) {
-      el.textContent = `${target.toFixed(decimals)}${suffix}`;
-      return;
-    }
-
-    const duration = 900;
-    const start = performance.now();
-
-    function frame(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
-      if (t < 1) {
-        window.requestAnimationFrame(frame);
-      } else {
-        el.textContent = `${target.toFixed(decimals)}${suffix}`;
-      }
-    }
-
-    window.requestAnimationFrame(frame);
+  function updateCount(el, progress) {
+    const value = Number(el.dataset.countup) * (reducedMotionQuery.matches ? 1 : progress);
+    const formatted = value.toFixed(Number(el.dataset.decimals || 0)) + (el.dataset.suffix || "");
+    if (el.textContent !== formatted) el.textContent = formatted;
   }
 
-  function initScrollChoreography() {
-    const progressBar = document.querySelector("[data-scroll-progress]");
-    const heroRunway = document.querySelector('[data-dwell-runway="hero"]');
-    const problemRunway = document.querySelector('[data-dwell-runway="problem"]');
-    const storyRunway = document.querySelector('[data-dwell-runway="story"]');
-
-    const heroFill = document.querySelector('[data-dwell-fill="hero"]');
-    const problemFill = document.querySelector('[data-dwell-fill="problem"]');
-
-    const problemCols = Array.from(document.querySelectorAll("[data-problem-col]"));
-    const storyVFill = document.querySelector("[data-story-vfill]");
-    const storyVThumb = document.querySelector("[data-story-vthumb]");
-    const storyVMarks = Array.from(document.querySelectorAll("[data-story-vmark]"));
-    const storyPanels = Array.from(document.querySelectorAll("[data-story-panel]"));
-    const storyPhotos = Array.from(document.querySelectorAll("[data-story-photo]"));
-    const storyCounter = document.querySelector("[data-story-counter]");
-    const storyNext = document.querySelector("[data-story-next]");
-
-    const nextLabels = [
-      "스크롤하여 다음 · 02 공장 거점 농가 연결 ↓",
-      "스크롤하여 다음 · 03 4대 AI · 30만 원 검증 ↓",
-      "스크롤하여 다음 · 04 축제 팬덤 & 플라이휠 ↓",
-      "계속 스크롤 · 다음 화면 초니치 브랜드 ↓"
-    ];
-
-    const rail = document.querySelector("[data-chapter-rail]");
-    const railDots = Array.from(document.querySelectorAll("[data-rail-target]"));
-    const navLinks = Array.from(document.querySelectorAll(".header-nav a"));
-    const chapters = Array.from(document.querySelectorAll("[data-chapter]"));
-
-    let activeStoryIdx = -1;
-
-    function setStoryStep(idx) {
-      if (idx === activeStoryIdx) return;
-      activeStoryIdx = idx;
-
-      storyVMarks.forEach((mark, i) => {
-        mark.classList.toggle("is-active", i === idx);
-        mark.classList.toggle("is-passed", i < idx);
-      });
-
-      storyPanels.forEach((panel, i) => {
-        const active = i === idx;
-        panel.hidden = !active;
-        panel.classList.toggle("is-active", active);
-      });
-
-      storyPhotos.forEach((photo, i) => {
-        photo.classList.toggle("is-active", i === idx);
-      });
-
-      if (storyCounter) {
-        storyCounter.textContent = `0${idx + 1} / 0${storyPanels.length}`;
-      }
-      if (storyNext) {
-        storyNext.textContent = nextLabels[idx] || "";
-      }
-    }
-
-    function runwayProgress(el) {
-      if (!el) return 0;
-      const rect = el.getBoundingClientRect();
-      const scrollable = el.offsetHeight - window.innerHeight;
-      if (scrollable <= 1) return rect.top <= 0 ? 1 : 0;
-      return Math.min(1, Math.max(0, -rect.top / scrollable));
-    }
-
-    const darkChapters = new Set(["hero", "rs"]);
-    let ticking = false;
-
-    function updateFrame() {
-      ticking = false;
-
-      // 1. Global top reading progress
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (progressBar && docHeight > 0) {
-        const p = Math.min(1, Math.max(0, window.scrollY / docHeight));
-        progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
-      }
-
-      // 2. Page 1 (Hero) dwell progress
-      const heroP = runwayProgress(heroRunway);
-      if (heroFill) heroFill.style.transform = `scaleX(${heroP.toFixed(3)})`;
-      if (setHeroCurtainFromScroll && window.innerWidth >= 960) {
-        setHeroCurtainFromScroll(heroP);
-      }
-
-      // 3. Page 2 (Field Reality) dwell progress -> progressively illuminates 3 columns
-      const probP = runwayProgress(problemRunway);
-      if (problemFill) problemFill.style.transform = `scaleX(${probP.toFixed(3)})`;
-      if (window.innerWidth >= 860) {
-        problemCols.forEach((col, i) => {
-          const threshold = i === 0 ? -0.1 : i === 1 ? 0.28 : 0.62;
-          const lit = probP >= threshold;
-          col.classList.toggle("is-lit", lit);
-          if (lit) col.querySelectorAll("[data-countup]").forEach(animateCountUp);
-        });
-      } else {
-        problemCols.forEach((col) => {
-          col.classList.add("is-lit");
-          col.querySelectorAll("[data-countup]").forEach(animateCountUp);
-        });
-      }
-
-      // 4. Page 3 (Story) pure downward scroll-driven vertical track + locked readable focus
-      const storyP = runwayProgress(storyRunway);
-      if (storyVFill) {
-        const fillY = 0.06 + storyP * 0.94;
-        storyVFill.style.transform = `scaleY(${fillY.toFixed(3)})`;
-      }
-      if (storyVThumb) {
-        storyVThumb.style.top = `${(storyP * 100).toFixed(2)}%`;
-      }
-      if (storyRunway && window.innerWidth >= 960) {
-        const stepIdx = Math.min(3, Math.floor(storyP * 3.999));
-        setStoryStep(stepIdx);
-      }
-
-      // 5. Active chapter indicator (right rail & top nav)
-      let currentId = "hero";
-      const mid = window.innerHeight * 0.45;
-      for (const ch of chapters) {
-        const r = ch.getBoundingClientRect();
-        if (r.top <= mid && r.bottom >= mid * 0.4) {
-          currentId = ch.dataset.chapter || currentId;
-        }
-      }
-
-      if (rail) {
-        rail.classList.toggle("is-on-light", !darkChapters.has(currentId));
-      }
-      railDots.forEach((dot) => {
-        dot.classList.toggle("is-active", dot.dataset.railTarget === currentId);
-      });
-      navLinks.forEach((link) => {
-        link.classList.toggle("is-current", link.getAttribute("href") === `#${currentId}`);
-      });
-    }
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateFrame);
-        }
-      },
-      { passive: true }
+  function initEntranceReveals() {
+    if (!("IntersectionObserver" in window)) return;
+    const targets = document.querySelectorAll(
+      ".stage-problem h2, .editorial-col, .service-intro h2, .service-route li, .reveal"
     );
-    window.addEventListener("resize", () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateFrame);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target;
+        observer.unobserve(element);
+        const count = element.querySelector("[data-countup]");
+        const start = performance.now();
+        function paint(now) {
+          const duration = reducedMotionQuery.matches ? 220 : 640;
+          const elapsed = limit((now - start) / duration);
+          const progress = 1 - (1 - elapsed) ** 3;
+          element.style.setProperty("--appearance", progress.toFixed(4));
+          if (count) updateCount(count, progress);
+          if (elapsed < 1) window.requestAnimationFrame(paint);
+        }
+        window.requestAnimationFrame(paint);
       }
     });
-
-    setStoryStep(0);
-    updateFrame();
-  }
-
-  function initReveals() {
-    const revealEls = Array.from(document.querySelectorAll(".reveal"));
-    const countupEls = Array.from(document.querySelectorAll("[data-countup]"));
-
-    if (reducedMotionQuery.matches || typeof IntersectionObserver === "undefined") {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
-      countupEls.forEach(animateCountUp);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          entry.target.querySelectorAll("[data-countup]").forEach(animateCountUp);
-          if (entry.target.hasAttribute("data-countup")) {
-            animateCountUp(entry.target);
-          }
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.14 }
-    );
-
-    revealEls.forEach((el) => observer.observe(el));
-    countupEls.forEach((el) => observer.observe(el));
+    targets.forEach(element => {
+      element.style.setProperty("--appearance", "0");
+      observer.observe(element);
+    });
   }
 
   function initConceptShowcase() {
-    const section = document.querySelector("[data-concept-showcase]");
-    const concepts = Array.isArray(config.concepts) ? config.concepts : [];
-    if (!section || !concepts.length) return;
+    const section = document.getElementById("concepts");
+    const stack = section.querySelector("[data-products]");
+    const index = section.querySelector(".product-index");
+    const concepts = config.concepts || [];
 
-    const imgEl = section.querySelector("[data-spotlight-img]");
-    const chipEl = section.querySelector("[data-spotlight-chip]");
-    const titleEl = section.querySelector("[data-spotlight-title]");
-    const descEl = section.querySelector("[data-spotlight-desc]");
-    const metaEl = section.querySelector("[data-spotlight-meta]");
-    const oemEl = section.querySelector("[data-spotlight-oem]");
-    const buttons = Array.from(section.querySelectorAll("[data-concept-btn]"));
-
-    let activeIdx = 0;
-
-    function selectConcept(idx) {
-      const item = concepts[idx];
-      if (!item) return;
-      activeIdx = idx;
-
-      buttons.forEach((btn, i) => {
-        const active = i === idx;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", active ? "true" : "false");
+    concepts.forEach((item, i) => {
+      const article = document.createElement("article");
+      article.className = "product-scene";
+      article.dataset.scene = "";
+      article.id = "product-" + item.id;
+      article.innerHTML = `
+        <div class="product-image"><img loading="lazy" width="1408" height="768" alt=""></div>
+        <div class="product-copy">
+          <p class="scene-label"></p><h3></h3><p class="scene-desc"></p>
+          <p class="product-spec"></p><small></small>
+        </div>`;
+      const img = article.querySelector("img");
+      img.src = item.image;
+      img.alt = item.alt;
+      article.querySelector(".scene-label").textContent = item.num + " / " + item.origin;
+      article.querySelector("h3").textContent = item.title;
+      article.querySelector(".scene-desc").textContent = item.desc;
+      article.querySelector(".product-spec").textContent = item.meta;
+      article.querySelector("small").textContent = item.oem;
+      stack.append(article);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = item.shortTitle || item.title;
+      button.setAttribute("aria-controls", article.id);
+      button.addEventListener("click", () => {
+        const position = i / Math.max(1, concepts.length - 1);
+        const range = section.offsetHeight - section.firstElementChild.offsetHeight;
+        window.scrollBy({top: section.getBoundingClientRect().top + position * range, behavior: "instant"});
       });
+      index.append(button);
+    });
+  }
 
-      if (imgEl) {
-        if (reducedMotionQuery.matches) {
-          imgEl.src = item.image;
-          imgEl.alt = item.alt;
-        } else {
-          imgEl.classList.add("is-switching");
-          window.setTimeout(() => {
-            imgEl.src = item.image;
-            imgEl.alt = item.alt;
-            imgEl.classList.remove("is-switching");
-          }, 140);
-        }
-      }
+  function initScrollChoreography() {
+    const pageBar = document.querySelector("[data-scroll-progress]");
+    const hero = document.getElementById("hero");
+    const heroVideo = hero.querySelector("video");
+    if (heroVideo) heroVideo.addEventListener("loadedmetadata", schedule);
+    const heroFill = document.querySelector('[data-dwell-fill="hero"]');
+    const chapters = Array.from(document.querySelectorAll("[data-chapter]"));
+    const rail = document.querySelector("[data-chapter-rail]");
+    const nav = document.querySelectorAll("[data-rail-target], .header-nav a");
+    const team = document.getElementById("team");
+    const overview = document.getElementById("problem");
+    const overviewFill = overview.querySelector("[data-overview-fill]");
+    const overviewStage = overview.querySelector(".hold-stage");
+    const sequences = Array.from(document.querySelectorAll(".sequence"), section => ({
+      section,
+      stage: section.querySelector(".sequence-stage"),
+      scenes: Array.from(section.querySelectorAll("[data-scene]")),
+      marks: Array.from(section.querySelectorAll(".scene-meter i, .product-index button")),
+      last: null
+    }));
 
-      if (chipEl) {
-        chipEl.className = `material-chip ${item.chipClass || "chip-clay"}`;
-        chipEl.textContent = `${item.num} · ${item.origin}`;
-      }
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.desc;
-      if (metaEl) metaEl.textContent = item.meta;
-      if (oemEl) oemEl.textContent = `${item.oem} · 컨셉 시뮬레이션`;
+    function drawSequence(sequence, progress) {
+      const { scenes, marks } = sequence;
+      const position = progress * (scenes.length - 1);
+      // The first and last part of each interval hold a still frame for reading.
+      const fraction = limit((position % 1 - 0.27) / 0.46);
+      const mix = fraction * fraction * (3 - 2 * fraction);
+      const frame = Math.floor(position) + mix;
+      const active = Math.round(frame);
+      const key = frame.toFixed(4);
+      if (sequence.last === key) return;
+      sequence.last = key;
+
+      scenes.forEach((scene, i) => {
+        const offset = i - frame;
+        const distance = Math.min(1, Math.abs(offset));
+        scene.style.setProperty("--slide", (offset * 100).toFixed(2) + "%");
+        scene.style.setProperty("--overlay", (1 - limit(offset)).toFixed(4));
+        scene.inert = i !== active;
+        scene.style.visibility = distance < 1 ? "visible" : "hidden";
+        scene.setAttribute("aria-hidden", String(i !== active));
+      });
+      marks.forEach((mark, i) => {
+        mark.classList.toggle("current", i === active);
+        if (mark.tagName === "BUTTON") mark.setAttribute("aria-pressed", String(i === active));
+      });
     }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.conceptBtn || 0);
-        if (idx !== activeIdx) selectConcept(idx);
+    let scheduled = false;
+    function render() {
+      scheduled = false;
+      const view = window.innerHeight;
+      const scrollable = document.documentElement.scrollHeight - view;
+      pageBar.style.transform = `scaleX(${limit(window.scrollY / Math.max(1, scrollable))})`;
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom >= 0) {
+        const travel = window.innerWidth >= 960 ? rect.height - view : rect.height;
+        const progress = limit(-rect.top / Math.max(1, travel));
+        heroFill.style.transform = `scaleX(${progress})`;
+        if (heroVideo && Number.isFinite(heroVideo.duration)) {
+          const time = reducedMotionQuery.matches ? 0 : progress * heroVideo.duration;
+          if (Math.abs(heroVideo.currentTime - time) > .01) heroVideo.currentTime = time;
+        }
+      }
+      for (const sequence of sequences) {
+        const {section, stage} = sequence;
+        if (!section.classList.contains("is-pinned")) continue;
+        const bounds = section.getBoundingClientRect();
+        if (sequence.last !== null && (bounds.top > view || bounds.bottom < 0)) continue;
+        const progress = limit(-bounds.top / Math.max(1, bounds.height - stage.offsetHeight));
+        drawSequence(sequence, progress);
+      }
+      const overviewBounds = overview.getBoundingClientRect();
+      if (overviewBounds.top <= view && overviewBounds.bottom >= 0) {
+        const travel = overviewBounds.height - overviewStage.offsetHeight;
+        const held = limit(-overviewBounds.top / Math.max(1, travel));
+        overviewFill.style.transform = `scaleX(${held})`;
+      }
+      const current = chapters.filter(ch => ch.getBoundingClientRect().top <= view * 0.48).pop() || hero;
+      const currentId = current.id;
+      const navId = team.getBoundingClientRect().top <= view * 0.48 ? "team" : currentId;
+      rail.classList.toggle("is-on-light", !["hero", "rs"].includes(currentId));
+      nav.forEach(link => {
+        const active = link.dataset.railTarget ? link.dataset.railTarget === currentId : link.hash === "#" + navId;
+        link.classList.toggle(link.dataset.railTarget ? "is-active" : "is-current", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
-    });
+    }
+
+    function schedule() {
+      if (!scheduled) {
+        scheduled = true;
+        window.requestAnimationFrame(render);
+      }
+    }
+
+    function setup() {
+      for (const sequence of sequences) {
+        const {section, stage, scenes} = sequence;
+        const pin = scenes.length > 1;
+        section.classList.toggle("is-pinned", pin);
+        if (section.id === "story" && window.matchMedia("(max-width: 740px)").matches) {
+          // Align the photo edges even when one caption wraps onto another line.
+          section.style.removeProperty("--story-copy-height");
+          const copies = Array.from(section.querySelectorAll(".story-text"));
+          section.style.setProperty("--story-copy-height", Math.max(...copies.map(copy => copy.offsetHeight)) + "px");
+        }
+        // Large type, zoom and short landscape windows can need more than one screen.
+        if (pin && (stage.scrollHeight > stage.clientHeight + 2 ||
+            scenes.some(scene => scene.scrollHeight > scene.clientHeight + 2))) {
+          section.classList.remove("is-pinned");
+        }
+        sequence.last = null;
+        if (!section.classList.contains("is-pinned")) {
+          scenes.forEach(scene => {
+            scene.inert = false;
+            scene.removeAttribute("aria-hidden");
+            scene.removeAttribute("style");
+          });
+        }
+      }
+      schedule();
+    }
+    window.addEventListener("scroll", schedule, {passive: true});
+    window.addEventListener("resize", setup);
+    window.addEventListener("pageshow", setup);
+    reducedMotionQuery.addEventListener("change", setup);
+    if (document.fonts) document.fonts.ready.then(setup);
+    setup();
   }
 
   function initRsInteractions() {
@@ -641,9 +470,9 @@
   document.addEventListener("DOMContentLoaded", () => {
     applySiteConfig();
     initHeroCurtain();
-    initScrollChoreography();
-    initReveals();
     initConceptShowcase();
+    initScrollChoreography();
+    initEntranceReveals();
     initRsInteractions();
     initPartnerForm();
   });
