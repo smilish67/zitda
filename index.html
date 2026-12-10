@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZITDA 짓다 | 잘 만든 로컬 브랜드 뒤에는, 농촌과 짓다가 있습니다</title>
   <meta name="description" content="지원 종료 후 성장이 멈춘 농촌 브랜드와 현지 농가를 키우는 AI 로컬 브랜드 성장 OS. 선불 0원 매출 쉐어 기반으로 농가, 6차 가공소, 로컬크리에이터, 지역 축제를 하나의 상생 네트워크로 잇습니다.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F3A24'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='18' font-weight='700' fill='%23F4F1EA'%3EZ%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -259,7 +260,7 @@
               <img class="story-photo" data-story-photo="3" src="./assets/network/04-festival.jpg" alt="제주 야외 장터에서 방문객이 로컬 제품을 시식하며 팬덤으로 이어지는 현장" width="1408" height="768" loading="lazy">
             </div>
 
-            <!-- 우측 정돈된 단일 활성 스토리 영역 + 01~04 탭 -->
+            <!-- 우측: 세로 스크롤 트랙 + 포커스가 유지되는 단일 읽기 영역 (클릭 탭 없음) -->
             <div class="story-content-box">
               <div class="story-top">
                 <p class="chapter-index">02 · HOW SYMBIOSIS WORKS</p>
@@ -269,62 +270,68 @@
                 </h2>
               </div>
 
-              <div class="story-tabs" role="tablist" aria-label="짓다 상생 4단계 선택">
-                <button type="button" class="story-tab is-active" data-story-tab="0" role="tab" aria-selected="true">01 기존 브랜드</button>
-                <button type="button" class="story-tab" data-story-tab="1" role="tab" aria-selected="false">02 원물·설비 연결</button>
-                <button type="button" class="story-tab" data-story-tab="2" role="tab" aria-selected="false">03 4대 AI · 30만 원 검증</button>
-                <button type="button" class="story-tab" data-story-tab="3" role="tab" aria-selected="false">04 축제·플라이휠</button>
-              </div>
-
-              <div class="story-panels">
-                <article class="story-panel is-active" data-story-panel="0">
-                  <div class="story-panel-num-row">
-                    <span class="story-big-num">01</span>
-                    <span class="story-panel-kicker">STEP 01 · 기존 브랜드 재도약</span>
+              <div class="story-scroll-stage">
+                <!-- 세로 스크롤 진행 레일 (내려가는 느낌을 실시간으로 표시) -->
+                <div class="story-vtrack" aria-hidden="true">
+                  <div class="story-vtrack-rail">
+                    <span class="story-vtrack-fill" data-story-vfill></span>
+                    <span class="story-vtrack-thumb" data-story-vthumb></span>
                   </div>
-                  <h3 class="story-panel-title">지원 종료 후 멈춘 브랜드를 다시 움직입니다.</h3>
-                  <p class="story-panel-desc">정부·지자체 지원으로 제품은 만들었지만 판매 인력이 없어 멈춘 6차산업 가공소·로컬크리에이터 브랜드를 뾰족한 타깃용 서브브랜드로 재포지셔닝하고, 상세페이지·숏폼·광고·CS·축제 마케팅까지 AI가 대신 운영합니다.</p>
-                  <p class="story-panel-spec">선불 0원 매출 쉐어(RS) · 파트너는 생산과 출고에만 집중</p>
-                </article>
-
-                <article class="story-panel" data-story-panel="1" hidden>
-                  <div class="story-panel-num-row">
-                    <span class="story-big-num">02</span>
-                    <span class="story-panel-kicker">STEP 02 · 공장 거점 농가 연결</span>
+                  <div class="story-vtrack-marks">
+                    <span class="vmark is-active" data-story-vmark="0">01</span>
+                    <span class="vmark" data-story-vmark="1">02</span>
+                    <span class="vmark" data-story-vmark="2">03</span>
+                    <span class="vmark" data-story-vmark="3">04</span>
                   </div>
-                  <h3 class="story-panel-title">공장 신설 없이 유휴 설비에 주변 농가 원물을 잇습니다.</h3>
-                  <p class="story-panel-desc">밭을 사거나 공장을 새로 짓지 않고(CapEx 0원), 파트너 가공소의 유휴 퓨레·건조·절임·착즙 설비에 제주 구좌·성산·대정 주변 농가의 비규격 원물을 위탁·OEM으로 연결해 공장 가동률과 원물 수익을 함께 높입니다.</p>
-                  <p class="story-panel-spec">HACCP 인증 설비 우선 매칭 · 구좌 당근 · 성산 월동무 · 대정 마늘</p>
-                </article>
+                </div>
 
-                <article class="story-panel" data-story-panel="2" hidden>
-                  <div class="story-panel-num-row">
-                    <span class="story-big-num">03</span>
-                    <span class="story-panel-kicker">STEP 03 · 4대 AI 에이전트 &amp; 30만 원 검증</span>
-                  </div>
-                  <h3 class="story-panel-title">7일·50만 원 이하로 설계하고, 30만 원으로 작게 검증합니다.</h3>
-                  <p class="story-panel-desc">① 니치 발굴(가상 고객 1,000명 시뮬레이션) → ② 라벨·상세페이지·숏폼 20종 자동 제작 → ③ 사전 재고 0원·2주 30만 원 테스트(CTR 1.5%·장바구니 3% 기준)로 하위 70% 소재를 자동 중단하고 검증된 상위 30%에만 집중합니다.</p>
-                  <p class="story-panel-spec">식품표시광고법 자동 필터링 + 대표(홍지민) 최종 승인 HITL</p>
-                </article>
+                <!-- 읽는 동안 흔들리지 않고 포커싱이 유지되는 본문 영역 -->
+                <div class="story-panels">
+                  <article class="story-panel is-active" data-story-panel="0">
+                    <div class="story-panel-num-row">
+                      <span class="story-big-num">01</span>
+                      <span class="story-panel-kicker">STEP 01 · 기존 브랜드 재도약</span>
+                    </div>
+                    <h3 class="story-panel-title">지원 종료 후 멈춘 브랜드를 다시 움직입니다.</h3>
+                    <p class="story-panel-desc">정부·지자체 지원으로 제품은 만들었지만 판매 인력이 없어 멈춘 6차산업 가공소·로컬크리에이터 브랜드를 뾰족한 타깃용 서브브랜드로 재포지셔닝하고, 상세페이지·숏폼·광고·CS·축제 마케팅까지 AI가 대신 운영합니다.</p>
+                    <p class="story-panel-spec">선불 0원 매출 쉐어(RS) · 파트너는 생산과 출고에만 집중</p>
+                  </article>
 
-                <article class="story-panel" data-story-panel="3" hidden>
-                  <div class="story-panel-num-row">
-                    <span class="story-big-num">04</span>
-                    <span class="story-panel-kicker">STEP 04 · 축제 팬덤 &amp; 크로스-브랜드 플라이휠</span>
-                  </div>
-                  <h3 class="story-panel-title">3일 축제를 365일 팬덤으로, 배운 데이터로 다음을 짓습니다.</h3>
-                  <p class="story-panel-desc">리뷰·CS 감성 분석 결과를 다음 제조 배치 스펙에 반영하고, 소진 시점(D+21) 맞춤 리타겟팅과 축제 QR 구독 전환을 운영합니다. 한 브랜드에서 학습한 타깃·카피·가격·리뷰 데이터는 다음 브랜드의 초기값이 되며 큐텐 재팬·아마존 US 직구로 확장합니다.</p>
-                  <p class="story-panel-spec">4대 전략 DB 공유 · 5번째+ 신규 브랜드 첫 달 ROAS 420%+ 목표</p>
-                </article>
+                  <article class="story-panel" data-story-panel="1" hidden>
+                    <div class="story-panel-num-row">
+                      <span class="story-big-num">02</span>
+                      <span class="story-panel-kicker">STEP 02 · 공장 거점 농가 연결</span>
+                    </div>
+                    <h3 class="story-panel-title">공장 신설 없이 유휴 설비에 주변 농가 원물을 잇습니다.</h3>
+                    <p class="story-panel-desc">밭을 사거나 공장을 새로 짓지 않고(CapEx 0원), 파트너 가공소의 유휴 퓨레·건조·절임·착즙 설비에 제주 구좌·성산·대정 주변 농가의 비규격 원물을 위탁·OEM으로 연결해 공장 가동률과 원물 수익을 함께 높입니다.</p>
+                    <p class="story-panel-spec">HACCP 인증 설비 우선 매칭 · 구좌 당근 · 성산 월동무 · 대정 마늘</p>
+                  </article>
+
+                  <article class="story-panel" data-story-panel="2" hidden>
+                    <div class="story-panel-num-row">
+                      <span class="story-big-num">03</span>
+                      <span class="story-panel-kicker">STEP 03 · 4대 AI 에이전트 &amp; 30만 원 검증</span>
+                    </div>
+                    <h3 class="story-panel-title">7일·50만 원 이하로 설계하고, 30만 원으로 작게 검증합니다.</h3>
+                    <p class="story-panel-desc">① 니치 발굴(가상 고객 1,000명 시뮬레이션) → ② 라벨·상세페이지·숏폼 20종 자동 제작 → ③ 사전 재고 0원·2주 30만 원 테스트(CTR 1.5%·장바구니 3% 기준)로 하위 70% 소재를 자동 중단하고 검증된 상위 30%에만 집중합니다.</p>
+                    <p class="story-panel-spec">식품표시광고법 자동 필터링 + 대표(홍지민) 최종 승인 HITL</p>
+                  </article>
+
+                  <article class="story-panel" data-story-panel="3" hidden>
+                    <div class="story-panel-num-row">
+                      <span class="story-big-num">04</span>
+                      <span class="story-panel-kicker">STEP 04 · 축제 팬덤 &amp; 크로스-브랜드 플라이휠</span>
+                    </div>
+                    <h3 class="story-panel-title">3일 축제를 365일 팬덤으로, 배운 데이터로 다음을 짓습니다.</h3>
+                    <p class="story-panel-desc">리뷰·CS 감성 분석 결과를 다음 제조 배치 스펙에 반영하고, 소진 시점(D+21) 맞춤 리타겟팅과 축제 QR 구독 전환을 운영합니다. 한 브랜드에서 학습한 타깃·카피·가격·리뷰 데이터는 다음 브랜드의 초기값이 되며 큐텐 재팬·아마존 US 직구로 확장합니다.</p>
+                    <p class="story-panel-spec">4대 전략 DB 공유 · 5번째+ 신규 브랜드 첫 달 ROAS 420%+ 목표</p>
+                  </article>
+                </div>
               </div>
 
               <div class="story-bottom-row">
+                <span class="story-next-preview" data-story-next>스크롤하여 다음 · 02 공장 거점 농가 연결 ↓</span>
                 <span class="story-counter" data-story-counter>01 / 04</span>
-                <a class="scroll-cue scroll-cue-dark" href="#concepts" aria-label="다음 화면 초니치 브랜드로 이동">
-                  <span class="scroll-cue-label">SCROLL</span>
-                  <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-fill" data-dwell-fill="story"></span></span>
-                  <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
-                </a>
               </div>
             </div>
           </div>
