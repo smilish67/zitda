@@ -4,6 +4,9 @@
   const config = window.ZITDA_CONFIG || {};
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  let userControllingHero = false;
+  let setHeroCurtainFromScroll = null;
+
   function applySiteConfig() {
     if (config.logoUrl) {
       document.querySelectorAll("[data-logo-slot]").forEach((slot) => {
@@ -39,44 +42,9 @@
     }
   }
 
-  function initScrollProgressAndHeroParallax() {
-    const bar = document.querySelector("[data-scroll-progress]");
-    const stage = document.querySelector("[data-curtain-stage]");
-    let ticking = false;
-
-    function updateOnScroll() {
-      ticking = false;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar && docHeight > 0) {
-        const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
-        bar.style.transform = `scaleX(${progress.toFixed(4)})`;
-      }
-      if (stage && !reducedMotionQuery.matches) {
-        const y = window.scrollY;
-        const h = stage.offsetHeight || window.innerHeight;
-        if (y <= h * 1.2) {
-          stage.style.setProperty("--hero-scroll-y", `${(y * 0.14).toFixed(1)}px`);
-        }
-      }
-    }
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateOnScroll);
-        }
-      },
-      { passive: true }
-    );
-    updateOnScroll();
-  }
-
   function initHeroCurtain() {
     const stage = document.querySelector("[data-curtain-stage]");
     const divider = document.querySelector("[data-curtain-divider]");
-    const cue = document.querySelector("[data-curtain-cue]");
     const docCards = Array.from(document.querySelectorAll(".doc-card"));
     if (!stage || !divider) return;
 
@@ -86,8 +54,8 @@
     const DRAG_MAX = 100;
     const LERP_FACTOR = 0.18;
 
-    let currentPos = 50;
-    let targetPos = 50;
+    let currentPos = 52;
+    let targetPos = 52;
     let rafId = null;
 
     let pointerDown = false;
@@ -95,20 +63,13 @@
     let activePointerId = null;
     let startX = 0;
     let startY = 0;
-    let cueDismissed = false;
 
     const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
-
-    function dismissCue() {
-      if (cueDismissed || !cue) return;
-      cueDismissed = true;
-      cue.classList.add("is-dismissed");
-    }
 
     function updateRevealedCards(pos) {
       docCards.forEach((card) => {
         const revealAt = Number(card.dataset.revealX || 50);
-        card.classList.toggle("is-revealed", pos <= revealAt + 16);
+        card.classList.toggle("is-revealed", pos <= revealAt + 18);
       });
     }
 
@@ -130,8 +91,8 @@
 
       docCards.forEach((card) => {
         const depth = Number(card.dataset.parallaxDepth || 1);
-        card.style.setProperty("--dx", `${(-nx * 16 * depth).toFixed(1)}px`);
-        card.style.setProperty("--dy", `${(-ny * 12 * depth).toFixed(1)}px`);
+        card.style.setProperty("--dx", `${(-nx * 15 * depth).toFixed(1)}px`);
+        card.style.setProperty("--dy", `${(-ny * 10 * depth).toFixed(1)}px`);
       });
     }
 
@@ -158,9 +119,6 @@
 
     function setTarget(nextPos, { immediate = false, min = HOVER_MIN, max = HOVER_MAX } = {}) {
       targetPos = clamp(nextPos, min, max);
-      if (Math.abs(targetPos - 50) > 6) {
-        dismissCue();
-      }
       if (immediate || reducedMotionQuery.matches) {
         currentPos = targetPos;
         renderPos(currentPos);
@@ -175,9 +133,16 @@
       }
     }
 
+    setHeroCurtainFromScroll = (progress) => {
+      if (userControllingHero || pointerDown || reducedMotionQuery.matches) return;
+      // Gently glide curtain from 56% -> 26% during Page 1 scroll dwell to showcase network
+      const pos = 56 - progress * 30;
+      setTarget(pos, { immediate: false, min: 15, max: 85 });
+    };
+
     function clientXToPercent(clientX) {
       const rect = stage.getBoundingClientRect();
-      if (!rect.width) return 50;
+      if (!rect.width) return 52;
       return ((clientX - rect.left) / rect.width) * 100;
     }
 
@@ -189,6 +154,7 @@
       if (isInteractiveTarget(event.target)) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
 
+      userControllingHero = true;
       pointerDown = true;
       activePointerId = event.pointerId;
       startX = event.clientX;
@@ -245,12 +211,19 @@
 
       if (event.pointerType === "mouse") {
         if (isInteractiveTarget(event.target)) return;
+        userControllingHero = true;
         setTarget(clientXToPercent(event.clientX), {
           immediate: false,
           min: HOVER_MIN,
           max: HOVER_MAX
         });
         updateParallax(event.clientX, event.clientY);
+      }
+    });
+
+    stage.addEventListener("pointerleave", () => {
+      if (!pointerDown) {
+        userControllingHero = false;
       }
     });
 
@@ -289,23 +262,12 @@
 
       if (next !== null) {
         event.preventDefault();
+        userControllingHero = true;
         setTarget(next, { immediate: true, min: DRAG_MIN, max: DRAG_MAX });
       }
     });
 
-    renderPos(50);
-    if (!reducedMotionQuery.matches) {
-      window.setTimeout(() => {
-        if (!cueDismissed && !pointerDown) {
-          currentPos = 56;
-          renderPos(56);
-          targetPos = 49;
-          if (!rafId) {
-            rafId = window.requestAnimationFrame(stepAnimation);
-          }
-        }
-      }, 280);
-    }
+    renderPos(52);
   }
 
   function animateCountUp(el) {
@@ -322,14 +284,13 @@
       return;
     }
 
-    const duration = 950;
+    const duration = 900;
     const start = performance.now();
 
     function frame(now) {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      const val = target * eased;
-      el.textContent = `${val.toFixed(decimals)}${suffix}`;
+      el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
       if (t < 1) {
         window.requestAnimationFrame(frame);
       } else {
@@ -340,14 +301,181 @@
     window.requestAnimationFrame(frame);
   }
 
-  function initRevealsAndCountups() {
+  function initScrollChoreography() {
+    const progressBar = document.querySelector("[data-scroll-progress]");
+    const heroRunway = document.querySelector('[data-dwell-runway="hero"]');
+    const problemRunway = document.querySelector('[data-dwell-runway="problem"]');
+    const storyRunway = document.querySelector('[data-dwell-runway="story"]');
+
+    const heroFill = document.querySelector('[data-dwell-fill="hero"]');
+    const problemFill = document.querySelector('[data-dwell-fill="problem"]');
+    const storyFill = document.querySelector('[data-dwell-fill="story"]');
+
+    const problemCols = Array.from(document.querySelectorAll("[data-problem-col]"));
+    const storyTabs = Array.from(document.querySelectorAll("[data-story-tab]"));
+    const storyPanels = Array.from(document.querySelectorAll("[data-story-panel]"));
+    const storyPhotos = Array.from(document.querySelectorAll("[data-story-photo]"));
+    const storyCounter = document.querySelector("[data-story-counter]");
+
+    const rail = document.querySelector("[data-chapter-rail]");
+    const railDots = Array.from(document.querySelectorAll("[data-rail-target]"));
+    const navLinks = Array.from(document.querySelectorAll(".header-nav a"));
+    const chapters = Array.from(document.querySelectorAll("[data-chapter]"));
+
+    let activeStoryIdx = 0;
+    let manualStoryLockUntil = 0;
+
+    function setStoryStep(idx) {
+      if (idx === activeStoryIdx && storyPanels[idx] && !storyPanels[idx].hidden) return;
+      activeStoryIdx = idx;
+
+      storyTabs.forEach((tab, i) => {
+        const active = i === idx;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      storyPanels.forEach((panel, i) => {
+        const active = i === idx;
+        panel.hidden = !active;
+        panel.classList.toggle("is-active", active);
+      });
+
+      storyPhotos.forEach((photo, i) => {
+        photo.classList.toggle("is-active", i === idx);
+      });
+
+      if (storyCounter) {
+        storyCounter.textContent = `0${idx + 1} / 0${storyPanels.length}`;
+      }
+    }
+
+    storyTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.dataset.storyTab || 0);
+        manualStoryLockUntil = performance.now() + 900;
+        setStoryStep(idx);
+
+        // Also sync scroll position inside story runway on desktop so scrolling continues from clicked step
+        if (storyRunway && window.innerWidth >= 960 && !reducedMotionQuery.matches) {
+          const rect = storyRunway.getBoundingClientRect();
+          const runwayTop = window.scrollY + rect.top;
+          const scrollable = Math.max(1, storyRunway.offsetHeight - window.innerHeight);
+          const targetY = runwayTop + (idx / Math.max(1, storyPanels.length - 1)) * scrollable * 0.92;
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+        }
+      });
+    });
+
+    function runwayProgress(el) {
+      if (!el) return 0;
+      const rect = el.getBoundingClientRect();
+      const scrollable = el.offsetHeight - window.innerHeight;
+      if (scrollable <= 1) return rect.top <= 0 ? 1 : 0;
+      return Math.min(1, Math.max(0, -rect.top / scrollable));
+    }
+
+    const darkChapters = new Set(["hero", "rs"]);
+    let ticking = false;
+
+    function updateFrame() {
+      ticking = false;
+
+      // 1. Global top reading progress
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar && docHeight > 0) {
+        const p = Math.min(1, Math.max(0, window.scrollY / docHeight));
+        progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+
+      // 2. Page 1 (Hero) dwell progress
+      const heroP = runwayProgress(heroRunway);
+      if (heroFill) heroFill.style.transform = `scaleX(${heroP.toFixed(3)})`;
+      if (setHeroCurtainFromScroll && window.innerWidth >= 960) {
+        setHeroCurtainFromScroll(heroP);
+      }
+
+      // 3. Page 2 (Field Reality) dwell progress -> progressively illuminates 3 columns
+      const probP = runwayProgress(problemRunway);
+      if (problemFill) problemFill.style.transform = `scaleX(${probP.toFixed(3)})`;
+      if (window.innerWidth >= 860 && !reducedMotionQuery.matches) {
+        problemCols.forEach((col, i) => {
+          const threshold = i === 0 ? -0.1 : i === 1 ? 0.28 : 0.62;
+          const lit = probP >= threshold;
+          col.classList.toggle("is-lit", lit);
+          if (lit) col.querySelectorAll("[data-countup]").forEach(animateCountUp);
+        });
+      } else {
+        problemCols.forEach((col) => {
+          col.classList.add("is-lit");
+          col.querySelectorAll("[data-countup]").forEach(animateCountUp);
+        });
+      }
+
+      // 4. Page 3 (Story) single-frame sticky progression (STEP 01 -> 04)
+      const storyP = runwayProgress(storyRunway);
+      if (storyFill) storyFill.style.transform = `scaleX(${storyP.toFixed(3)})`;
+      if (
+        storyRunway &&
+        window.innerWidth >= 960 &&
+        !reducedMotionQuery.matches &&
+        performance.now() > manualStoryLockUntil
+      ) {
+        const rect = storyRunway.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.4 && rect.bottom >= window.innerHeight * 0.4) {
+          const stepIdx = Math.min(3, Math.floor(storyP * 3.999));
+          setStoryStep(stepIdx);
+        }
+      }
+
+      // 5. Active chapter indicator (right rail & top nav)
+      let currentId = "hero";
+      const mid = window.innerHeight * 0.45;
+      for (const ch of chapters) {
+        const r = ch.getBoundingClientRect();
+        if (r.top <= mid && r.bottom >= mid * 0.4) {
+          currentId = ch.dataset.chapter || currentId;
+        }
+      }
+
+      if (rail) {
+        rail.classList.toggle("is-on-light", !darkChapters.has(currentId));
+      }
+      railDots.forEach((dot) => {
+        dot.classList.toggle("is-active", dot.dataset.railTarget === currentId);
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-current", link.getAttribute("href") === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateFrame);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateFrame);
+      }
+    });
+
+    setStoryStep(0);
+    updateFrame();
+  }
+
+  function initReveals() {
     const revealEls = Array.from(document.querySelectorAll(".reveal"));
-    const editorialCols = document.querySelector(".editorial-columns");
     const countupEls = Array.from(document.querySelectorAll("[data-countup]"));
 
     if (reducedMotionQuery.matches || typeof IntersectionObserver === "undefined") {
       revealEls.forEach((el) => el.classList.add("is-visible"));
-      if (editorialCols) editorialCols.classList.add("is-drawn");
       countupEls.forEach(animateCountUp);
       return;
     }
@@ -357,9 +485,6 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-visible");
-          if (entry.target === editorialCols) {
-            entry.target.classList.add("is-drawn");
-          }
           entry.target.querySelectorAll("[data-countup]").forEach(animateCountUp);
           if (entry.target.hasAttribute("data-countup")) {
             animateCountUp(entry.target);
@@ -367,94 +492,11 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.14 }
     );
 
     revealEls.forEach((el) => observer.observe(el));
-    if (editorialCols) observer.observe(editorialCols);
     countupEls.forEach((el) => observer.observe(el));
-  }
-
-  function initStickyStory() {
-    const section = document.querySelector("[data-sticky-story]");
-    if (!section) return;
-
-    const steps = Array.from(section.querySelectorAll("[data-story-step]"));
-    const photos = Array.from(section.querySelectorAll("[data-story-photo]"));
-    const dots = Array.from(section.querySelectorAll("[data-story-dot]"));
-    const tagEl = section.querySelector("[data-story-tag]");
-    const textEl = section.querySelector("[data-story-text]");
-
-    const scenes = [
-      {
-        tag: "STEP 01 · 기존 브랜드 재도약",
-        text: "지원 종료 후 성장이 멈춘 농촌 브랜드에 AI 운영 엔진을 얹어 다시 판매를 일으킵니다."
-      },
-      {
-        tag: "STEP 02 · 공장 거점 농가 연결",
-        text: "공장 신설 0원으로 6차산업 HACCP 유휴 설비와 주변 농가 비규격 원물을 위탁·OEM 연결합니다."
-      },
-      {
-        tag: "STEP 03 · 4대 AI 에이전트 & 30만 원 검증",
-        text: "7일·50만 원 이하로 설계하고 2주·30만 원 소량 테스트로 검증된 브랜드만 키웁니다."
-      },
-      {
-        tag: "STEP 04 · 축제 팬덤 & 데이터 플라이휠",
-        text: "3일 축제를 365일 구독으로 잇고, 축적된 판매·리뷰 데이터가 다음 브랜드의 초기값이 됩니다."
-      }
-    ];
-
-    let currentIdx = 0;
-
-    function setActiveStep(idx) {
-      if (idx === currentIdx && steps[idx]?.classList.contains("is-active")) return;
-      currentIdx = idx;
-
-      steps.forEach((step, i) => {
-        const active = i === idx;
-        step.classList.toggle("is-active", active);
-        const btn = step.querySelector(".story-step-btn");
-        if (btn) btn.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-
-      photos.forEach((photo, i) => {
-        photo.classList.toggle("is-active", i === idx);
-      });
-
-      dots.forEach((dot, i) => {
-        dot.classList.toggle("is-active", i === idx);
-      });
-
-      const meta = scenes[idx];
-      if (meta && tagEl && textEl) {
-        tagEl.textContent = meta.tag;
-        textEl.textContent = meta.text;
-      }
-    }
-
-    steps.forEach((step, idx) => {
-      const btn = step.querySelector(".story-step-btn");
-      if (btn) {
-        btn.addEventListener("click", () => setActiveStep(idx));
-      }
-    });
-
-    if (typeof IntersectionObserver !== "undefined") {
-      const stepObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const idx = Number(entry.target.dataset.storyStep || 0);
-              setActiveStep(idx);
-            }
-          });
-        },
-        { rootMargin: "-34% 0px -42% 0px", threshold: 0.1 }
-      );
-      steps.forEach((step) => stepObserver.observe(step));
-    }
-
-    setActiveStep(0);
   }
 
   function initConceptShowcase() {
@@ -607,10 +649,9 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     applySiteConfig();
-    initScrollProgressAndHeroParallax();
     initHeroCurtain();
-    initRevealsAndCountups();
-    initStickyStory();
+    initScrollChoreography();
+    initReveals();
     initConceptShowcase();
     initRsInteractions();
     initPartnerForm();

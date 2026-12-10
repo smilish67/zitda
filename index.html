@@ -18,17 +18,17 @@
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
   <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
-  <!-- 플로팅 글래스 헤더 -->
+  <!-- 미니멀 플로팅 헤더 -->
   <header class="site-header" id="top">
     <div class="header-glass">
-      <a class="brand-mark" href="#top" data-logo-slot aria-label="ZITDA 짓다 홈으로 이동">
+      <a class="brand-mark" href="#hero" data-logo-slot aria-label="ZITDA 짓다 최상단으로 이동">
         <span class="brand-wordmark-en">ZITDA</span>
         <span class="brand-wordmark-ko">짓다</span>
       </a>
 
       <nav class="header-nav" aria-label="주요 섹션 이동">
         <a href="#problem">현장의 문제</a>
-        <a href="#story">상생 스토리</a>
+        <a href="#story">상생 구조</a>
         <a href="#concepts">초니치 브랜드</a>
         <a href="#rs">매출 쉐어 42%</a>
         <a href="#team">팀 종지</a>
@@ -38,16 +38,24 @@
     </div>
   </header>
 
+  <!-- 우측 고정 챕터 인디케이터 (현재 화면 위치 및 직접 이동) -->
+  <nav class="chapter-rail" aria-label="화면 단계 이동" data-chapter-rail>
+    <a class="rail-dot is-active" href="#hero" data-rail-target="hero" aria-label="01 메인 히어로"><span class="rail-dot-line"></span><span class="rail-dot-num">01</span></a>
+    <a class="rail-dot" href="#problem" data-rail-target="problem" aria-label="02 현장의 문제"><span class="rail-dot-line"></span><span class="rail-dot-num">02</span></a>
+    <a class="rail-dot" href="#story" data-rail-target="story" aria-label="03 상생 구조"><span class="rail-dot-line"></span><span class="rail-dot-num">03</span></a>
+    <a class="rail-dot" href="#concepts" data-rail-target="concepts" aria-label="04 초니치 브랜드"><span class="rail-dot-line"></span><span class="rail-dot-num">04</span></a>
+    <a class="rail-dot" href="#rs" data-rail-target="rs" aria-label="05 매출 쉐어 42%"><span class="rail-dot-line"></span><span class="rail-dot-num">05</span></a>
+    <a class="rail-dot" href="#partner" data-rail-target="partner" aria-label="06 파트너 문의 및 팀"><span class="rail-dot-line"></span><span class="rail-dot-num">06</span></a>
+  </nav>
+
   <main id="main-content">
-    <!-- Hero: 풀스크린 정중앙 브랜드 스튜디오 ↔ 35mm 다큐멘터리 로컬 네트워크 -->
-    <section class="hero" id="hero" aria-label="완성된 브랜드와 이를 지탱하는 로컬 네트워크 비교 히어로">
-      <div class="hero-stage" data-curtain-stage>
+    <!-- PAGE 01 · 히어로 (일정 스크롤 동안 화면 유지 후 다음 화면으로 전환) -->
+    <section class="runway runway-hero" id="hero" data-chapter="hero" data-dwell-runway="hero" aria-label="완성된 브랜드와 이를 지탱하는 로컬 네트워크 비교">
+      <div class="sticky-viewport hero-stage" data-curtain-stage>
 
-        <!-- Layer B (하단 전체): LOCAL NETWORK (브랜드를 지탱하는 4개 현장 다큐멘터리 필름 콜라주) -->
+        <!-- 뒷단: LOCAL NETWORK (4개 현장 다큐멘터리 필름 콜라주) -->
         <div class="hero-layer hero-layer-network">
-          <span class="curtain-badge curtain-badge-network">LOCAL NETWORK<span class="badge-sub"> · 브랜드를 지탱하는 현장</span></span>
-
-          <div class="network-gallery" data-network-gallery>
+          <div class="network-gallery">
             <div class="network-grid">
               <figure class="doc-card doc-card-1" data-parallax-depth="0.65" data-reveal-x="15">
                 <div class="doc-photo-frame">
@@ -137,7 +145,7 @@
           </div>
         </div>
 
-        <!-- Layer A (상단 좌측): THE BRAND (정중앙 대칭 스튜디오 사진, clip-path 좌우 분할) -->
+        <!-- 앞단: THE BRAND (정중앙 대칭 스튜디오 사진) -->
         <div class="hero-layer hero-layer-brand" data-curtain-overlay>
           <div class="hero-brand-media" data-hero-brand-media>
             <img
@@ -150,13 +158,12 @@
               fetchpriority="high"
             >
           </div>
-          <span class="curtain-badge curtain-badge-brand">THE BRAND<span class="badge-sub"> · 완성된 로컬 브랜드</span></span>
         </div>
 
         <!-- 하단 타이포 가독성 스크림 -->
         <div class="hero-bottom-scrim" aria-hidden="true"></div>
 
-        <!-- 버튼 없는 클린 스캔 헤어라인 (마우스 이동·드래그 추적, 키보드 슬라이더) -->
+        <!-- 버튼 없는 클린 스캔 헤어라인 -->
         <div
           class="curtain-divider"
           data-curtain-divider
@@ -165,18 +172,12 @@
           aria-label="완성된 브랜드와 로컬 네트워크 비교 위치 조절 (좌우 방향키 지원)"
           aria-valuemin="0"
           aria-valuemax="100"
-          aria-valuenow="50"
+          aria-valuenow="52"
         >
           <span class="curtain-edge-sheen" aria-hidden="true"></span>
         </div>
 
-        <!-- 1회 안내 힌트 (커서 이동 또는 드래그 시 자동 페이드아웃) -->
-        <p class="curtain-cue" data-curtain-cue aria-hidden="true">
-          <span class="cue-desktop">커서를 움직이거나 드래그해 브랜드 뒤 로컬 네트워크를 확인하세요</span>
-          <span class="cue-mobile">좌우로 드래그해 브랜드 뒤 로컬 네트워크를 확인하세요</span>
-        </p>
-
-        <!-- 하단 미니멀 히어로 카피 -->
+        <!-- 정돈된 하단 히어로 카피 & 아래로 스크롤 신호 -->
         <div class="hero-copy-wrap">
           <div class="hero-copy">
             <h1 class="hero-title">
@@ -186,175 +187,154 @@
             <p class="hero-subtitle">농가는 원물을 짓고, AI는 브랜드를 짓다 · 농촌 네트워크 위에서 자생하는 AI 로컬 브랜드 성장 OS</p>
             <div class="hero-actions">
               <a class="btn-primary-light" href="#partner">파트너 협업 문의</a>
-              <a class="btn-ghost-link" href="#story">스크롤해 상생 스토리 보기 ↓</a>
+              <a class="btn-ghost-link" href="#problem">이야기 시작하기</a>
             </div>
           </div>
+
+          <a class="scroll-cue scroll-cue-light" href="#problem" aria-label="다음 화면 현장의 문제로 이동">
+            <span class="scroll-cue-label">SCROLL</span>
+            <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-fill" data-dwell-fill="hero"></span></span>
+            <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01 · 대형 풀뷰포트 현장의 문제 (카운트업 + 오픈 에디토리얼 컬럼) -->
-    <section class="chapter chapter-problem" id="problem" aria-labelledby="problem-heading">
-      <div class="container chapter-problem-inner">
-        <div class="statement-block reveal">
-          <p class="chapter-index">01 · FIELD REALITY</p>
-          <h2 id="problem-heading" class="monumental-title">
-            제품은 이미 있습니다.<br>
-            끝까지 팔 구조가 없을 뿐입니다.
-          </h2>
-        </div>
-
-        <div class="editorial-columns" data-countup-group>
-          <article class="editorial-col reveal">
-            <p class="giant-stat" data-countup="84.8" data-suffix="%" data-decimals="1">84.8%</p>
-            <h3 class="col-heading">지원 종료 후 운영 공백</h3>
-            <p class="col-body">지원사업 경험이 있는 제주 로컬크리에이터 92명 중 84.8%가 종료 후 지원 공백을 겪었고, 업력 5~7년 차 로컬 기업의 62%가 여전히 기반 마련 단계에 머물러 있습니다.</p>
-          </article>
-
-          <article class="editorial-col reveal">
-            <p class="giant-stat" data-countup="51.3" data-suffix="%" data-decimals="1">51.3%</p>
-            <h3 class="col-heading">고령화와 판로 개척 병목</h3>
-            <p class="col-body">농가 인구의 51.3%가 65세 이상이며 농촌융복합 경영체 1순위 경영 애로는 판로 개척(24.6%)입니다. 36.3%가 SNS·홈페이지 운영 대행을 가장 효과적인 지원으로 꼽았습니다.</p>
-          </article>
-
-          <article class="editorial-col reveal">
-            <p class="giant-stat giant-stat-clay" data-countup="26" data-suffix="%" data-decimals="0">26%</p>
-            <h3 class="col-heading">버려지는 비상품 원물과 고비용 벽</h3>
-            <p class="col-body">2024년산 제주 당근의 26%·월동무의 22%가 비상품으로 분류됩니다. 반면 초기 1,000만 원+·월 대행료 200~300만 원 구조는 월 1,500건 이상 팔아야 생존할 수 있습니다.</p>
-          </article>
-        </div>
-
-        <p class="source-caption reveal">
-          출처: 제주의소리(2026), 2025 농림어업총조사, 한국농촌경제연구원, 제주 농업기술원 관측 자료 (팀 종지 2027 농촌창업 경진대회 사업신청서 정리)
-        </p>
-      </div>
-    </section>
-
-    <!-- Chapter 02 · 대형 스티키 스크롤 상생 스토리 (스크롤에 따라 35mm 다큐멘터리 장면 크로스페이드) -->
-    <section class="chapter chapter-story" id="story" aria-labelledby="story-heading" data-sticky-story>
-      <div class="container story-layout">
-        <!-- 좌측: 데스크톱 Sticky 대형 다큐멘터리 스테이지 -->
-        <div class="story-visual-col">
-          <div class="story-sticky-frame">
-            <div class="story-photo-stack">
-              <img
-                class="story-photo is-active"
-                data-story-photo="0"
-                src="./assets/network/story-collab.jpg"
-                alt="제주 돌담 공방에서 농부와 로컬 가공 작업자가 갓 수확한 당근을 함께 살피는 모습"
-                width="928"
-                height="1152"
-                loading="lazy"
-              >
-              <img
-                class="story-photo"
-                data-story-photo="1"
-                src="./assets/network/02-workshop.jpg"
-                alt="제주 6차산업 인증 가공소의 유휴 설비에서 원물을 소량 가공하는 현장"
-                width="1408"
-                height="768"
-                loading="lazy"
-              >
-              <img
-                class="story-photo"
-                data-story-photo="2"
-                src="./assets/network/03-studio.jpg"
-                alt="크리에이터와 짓다 AI 스튜디오가 패키지 시안과 숏폼 콘텐츠를 제작하는 모습"
-                width="1408"
-                height="768"
-                loading="lazy"
-              >
-              <img
-                class="story-photo"
-                data-story-photo="3"
-                src="./assets/network/04-festival.jpg"
-                alt="제주 야외 장터에서 방문객이 로컬 제품을 시식하며 팬덤으로 이어지는 현장"
-                width="1408"
-                height="768"
-                loading="lazy"
-              >
-            </div>
-
-            <div class="story-stage-caption">
-              <div class="story-progress-dots" aria-hidden="true">
-                <span class="story-dot is-active" data-story-dot="0"></span>
-                <span class="story-dot" data-story-dot="1"></span>
-                <span class="story-dot" data-story-dot="2"></span>
-                <span class="story-dot" data-story-dot="3"></span>
-              </div>
-              <p class="story-stage-tag" data-story-tag>STEP 01 · 기존 브랜드 재도약</p>
-              <p class="story-stage-text" data-story-text>지원 종료 후 성장이 멈춘 농촌 브랜드에 AI 운영 엔진을 얹어 다시 판매를 일으킵니다.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 우측: 스크롤 인터랙티브 4단계 상생 챕터 -->
-        <div class="story-steps-col">
-          <div class="story-intro reveal">
-            <p class="chapter-index">02 · HOW SYMBIOSIS WORKS</p>
-            <h2 id="story-heading" class="chapter-title-lg">
-              각자 잘하는 일에 집중할 때,<br>
-              로컬 브랜드는 스스로 자랍니다.
+    <!-- PAGE 02 · 현장의 문제 (일정 스크롤 동안 완전한 1화면 유지 후 다음 화면으로 전환) -->
+    <section class="runway runway-problem" id="problem" data-chapter="problem" data-dwell-runway="problem" aria-labelledby="problem-heading">
+      <div class="sticky-viewport stage-problem">
+        <div class="container stage-inner stage-problem-inner">
+          <div class="statement-block">
+            <p class="chapter-index">01 · FIELD REALITY</p>
+            <h2 id="problem-heading" class="monumental-title">
+              제품은 이미 있습니다.<br>
+              끝까지 팔 구조가 없을 뿐입니다.
             </h2>
-            <p class="chapter-lead">파트너는 원물 생산과 출고에 집중하고, 니치 발굴·가공소 연결·브랜딩·광고·축제와 온라인 운영은 짓다의 4대 AI 에이전트가 맡습니다.</p>
           </div>
 
-          <ol class="story-chapter-list">
-            <li class="story-step is-active" data-story-step="0">
-              <div class="story-mobile-thumb">
-                <img src="./assets/network/story-collab.jpg" alt="제주 농부와 로컬 가공 작업자가 수확한 당근을 함께 검수하는 장면" width="928" height="1152" loading="lazy">
-              </div>
-              <button type="button" class="story-step-btn" aria-pressed="true">
-                <span class="story-step-meta"><strong>STEP 01</strong> · 기존 브랜드 재도약</span>
-                <h3 class="story-step-title">지원 종료 후 멈춘 브랜드를 다시 움직입니다</h3>
-                <p class="story-step-desc">정부·지자체 지원으로 제품은 만들었지만 판매 인력이 없어 멈춘 6차산업 가공소·로컬크리에이터 브랜드를 뾰족한 타깃용 서브브랜드로 재포지셔닝하고, 상세페이지·숏폼·광고·CS·축제 마케팅까지 AI가 대신 운영합니다.</p>
-                <span class="story-step-spec">선불 0원 매출 쉐어(RS) · 파트너는 생산·출고에만 집중</span>
-              </button>
-            </li>
+          <div class="editorial-columns" data-problem-cols>
+            <article class="editorial-col is-lit" data-problem-col="0">
+              <p class="giant-stat" data-countup="84.8" data-suffix="%" data-decimals="1">84.8%</p>
+              <h3 class="col-heading">지원 종료 후 운영 공백</h3>
+              <p class="col-body">지원사업 경험이 있는 제주 로컬크리에이터 92명 중 84.8%가 종료 후 지원 공백을 겪었고, 업력 5~7년 차 로컬 기업의 62%가 여전히 기반 마련 단계에 머물러 있습니다.</p>
+            </article>
 
-            <li class="story-step" data-story-step="1">
-              <div class="story-mobile-thumb">
-                <img src="./assets/network/02-workshop.jpg" alt="6차산업 가공소 유휴 설비에서 원물을 소량 가공·병입하는 장면" width="1408" height="768" loading="lazy">
-              </div>
-              <button type="button" class="story-step-btn" aria-pressed="false">
-                <span class="story-step-meta"><strong>STEP 02</strong> · 공장 거점 농가 연결</span>
-                <h3 class="story-step-title">공장 신설 없이 유휴 설비에 주변 농가 원물을 잇습니다</h3>
-                <p class="story-step-desc">밭을 사거나 공장을 새로 짓지 않고(CapEx 0원), 파트너 가공소의 유휴 퓨레·건조·절임·착즙 설비에 제주 구좌·성산·대정 주변 농가의 비규격 원물을 위탁·OEM으로 연결해 공장 가동률과 원물 수익을 함께 높입니다.</p>
-                <span class="story-step-spec">HACCP 인증 설비 우선 매칭 · 구좌 당근 · 성산 월동무 · 대정 마늘</span>
-              </button>
-            </li>
+            <article class="editorial-col" data-problem-col="1">
+              <p class="giant-stat" data-countup="51.3" data-suffix="%" data-decimals="1">51.3%</p>
+              <h3 class="col-heading">고령화와 판로 개척 병목</h3>
+              <p class="col-body">농가 인구의 51.3%가 65세 이상이며 농촌융복합 경영체 1순위 경영 애로는 판로 개척(24.6%)입니다. 36.3%가 SNS·홈페이지 운영 대행을 가장 효과적인 지원으로 꼽았습니다.</p>
+            </article>
 
-            <li class="story-step" data-story-step="2">
-              <div class="story-mobile-thumb">
-                <img src="./assets/network/03-studio.jpg" alt="스튜디오에서 패키지 시안과 숏폼 영상을 제작하는 로컬 크리에이터" width="1408" height="768" loading="lazy">
-              </div>
-              <button type="button" class="story-step-btn" aria-pressed="false">
-                <span class="story-step-meta"><strong>STEP 03</strong> · 4대 AI 에이전트 &amp; 30만 원 테스트</span>
-                <h3 class="story-step-title">7일·50만 원 이하로 설계하고, 30만 원으로 작게 검증합니다</h3>
-                <p class="story-step-desc">① 니치 발굴(가상 고객 1,000명 시뮬레이션) → ② 라벨·상세페이지·숏폼 20종 자동 제작 → ③ 사전 재고 0원·2주 30만 원 테스트(CTR 1.5%·장바구니 3% 기준)로 하위 70% 소재를 자동 중단하고 검증된 상위 30%에만 집중합니다.</p>
-                <span class="story-step-spec">식품표시광고법 자동 필터링 + 대표(홍지민) 최종 승인 HITL</span>
-              </button>
-            </li>
+            <article class="editorial-col" data-problem-col="2">
+              <p class="giant-stat giant-stat-clay" data-countup="26" data-suffix="%" data-decimals="0">26%</p>
+              <h3 class="col-heading">버려지는 비상품 원물과 고비용 벽</h3>
+              <p class="col-body">2024년산 제주 당근의 26%·월동무의 22%가 비상품으로 분류됩니다. 반면 초기 1,000만 원+·월 대행료 200~300만 원 구조는 월 1,500건 이상 팔아야 생존할 수 있습니다.</p>
+            </article>
+          </div>
 
-            <li class="story-step" data-story-step="3">
-              <div class="story-mobile-thumb">
-                <img src="./assets/network/04-festival.jpg" alt="제주 지역 축제 야외 매대에서 방문객이 시식하고 소통하는 장면" width="1408" height="768" loading="lazy">
-              </div>
-              <button type="button" class="story-step-btn" aria-pressed="false">
-                <span class="story-step-meta"><strong>STEP 04</strong> · 축제 팬덤 &amp; 크로스-브랜드 플라이휠</span>
-                <h3 class="story-step-title">3일 축제를 365일 팬덤으로, 배운 데이터로 다음을 짓습니다</h3>
-                <p class="story-step-desc">리뷰·CS 감성 분석 결과를 다음 제조 배치 스펙에 반영하고, 소진 시점(D+21) 맞춤 리타겟팅과 축제 QR 구독 전환을 운영합니다. 한 브랜드에서 학습한 타깃·카피·가격·리뷰 데이터는 다음 브랜드의 초기값이 되며 큐텐 재팬·아마존 US 직구로 확장합니다.</p>
-                <span class="story-step-spec">4대 전략 DB 공유 · 5번째+ 신규 브랜드 첫 달 ROAS 420%+ 목표</span>
-              </button>
-            </li>
-          </ol>
+          <div class="stage-footer-bar">
+            <p class="source-caption">
+              출처: 제주의소리(2026), 2025 농림어업총조사, 한국농촌경제연구원, 제주 농업기술원 관측 자료 (팀 종지 사업신청서 정리)
+            </p>
+            <a class="scroll-cue scroll-cue-dark" href="#story" aria-label="다음 화면 상생 구조로 이동">
+              <span class="scroll-cue-label">SCROLL</span>
+              <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-fill" data-dwell-fill="problem"></span></span>
+              <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 03 · 대형 초니치 브랜드 스포트라이트 & 전환 레일 -->
-    <section class="chapter chapter-concepts" id="concepts" aria-labelledby="concepts-heading" data-concept-showcase>
-      <div class="container">
+    <!-- PAGE 03 · 상생 구조 (단일 풀스크린 무대 안에서 STEP 01 → 04 깔끔하게 전환) -->
+    <section class="runway runway-story" id="story" data-chapter="story" data-dwell-runway="story" aria-labelledby="story-heading">
+      <div class="sticky-viewport stage-story">
+        <div class="container stage-inner stage-story-inner">
+          <div class="story-frame-grid">
+            <!-- 좌측 대형 35mm 다큐멘터리 사진 프레임 -->
+            <div class="story-media-box">
+              <img class="story-photo is-active" data-story-photo="0" src="./assets/network/story-collab.jpg" alt="제주 돌담 공방에서 농부와 로컬 가공 작업자가 갓 수확한 당근을 함께 살피는 모습" width="928" height="1152" loading="lazy">
+              <img class="story-photo" data-story-photo="1" src="./assets/network/02-workshop.jpg" alt="제주 6차산업 인증 가공소의 유휴 설비에서 원물을 소량 가공하는 현장" width="1408" height="768" loading="lazy">
+              <img class="story-photo" data-story-photo="2" src="./assets/network/03-studio.jpg" alt="크리에이터와 짓다 AI 스튜디오가 패키지 시안과 숏폼 콘텐츠를 제작하는 모습" width="1408" height="768" loading="lazy">
+              <img class="story-photo" data-story-photo="3" src="./assets/network/04-festival.jpg" alt="제주 야외 장터에서 방문객이 로컬 제품을 시식하며 팬덤으로 이어지는 현장" width="1408" height="768" loading="lazy">
+            </div>
+
+            <!-- 우측 정돈된 단일 활성 스토리 영역 + 01~04 탭 -->
+            <div class="story-content-box">
+              <div class="story-top">
+                <p class="chapter-index">02 · HOW SYMBIOSIS WORKS</p>
+                <h2 id="story-heading" class="chapter-title-lg">
+                  각자 잘하는 일에 집중할 때,<br>
+                  로컬 브랜드는 스스로 자랍니다.
+                </h2>
+              </div>
+
+              <div class="story-tabs" role="tablist" aria-label="짓다 상생 4단계 선택">
+                <button type="button" class="story-tab is-active" data-story-tab="0" role="tab" aria-selected="true">01 기존 브랜드</button>
+                <button type="button" class="story-tab" data-story-tab="1" role="tab" aria-selected="false">02 원물·설비 연결</button>
+                <button type="button" class="story-tab" data-story-tab="2" role="tab" aria-selected="false">03 4대 AI · 30만 원 검증</button>
+                <button type="button" class="story-tab" data-story-tab="3" role="tab" aria-selected="false">04 축제·플라이휠</button>
+              </div>
+
+              <div class="story-panels">
+                <article class="story-panel is-active" data-story-panel="0">
+                  <div class="story-panel-num-row">
+                    <span class="story-big-num">01</span>
+                    <span class="story-panel-kicker">STEP 01 · 기존 브랜드 재도약</span>
+                  </div>
+                  <h3 class="story-panel-title">지원 종료 후 멈춘 브랜드를 다시 움직입니다.</h3>
+                  <p class="story-panel-desc">정부·지자체 지원으로 제품은 만들었지만 판매 인력이 없어 멈춘 6차산업 가공소·로컬크리에이터 브랜드를 뾰족한 타깃용 서브브랜드로 재포지셔닝하고, 상세페이지·숏폼·광고·CS·축제 마케팅까지 AI가 대신 운영합니다.</p>
+                  <p class="story-panel-spec">선불 0원 매출 쉐어(RS) · 파트너는 생산과 출고에만 집중</p>
+                </article>
+
+                <article class="story-panel" data-story-panel="1" hidden>
+                  <div class="story-panel-num-row">
+                    <span class="story-big-num">02</span>
+                    <span class="story-panel-kicker">STEP 02 · 공장 거점 농가 연결</span>
+                  </div>
+                  <h3 class="story-panel-title">공장 신설 없이 유휴 설비에 주변 농가 원물을 잇습니다.</h3>
+                  <p class="story-panel-desc">밭을 사거나 공장을 새로 짓지 않고(CapEx 0원), 파트너 가공소의 유휴 퓨레·건조·절임·착즙 설비에 제주 구좌·성산·대정 주변 농가의 비규격 원물을 위탁·OEM으로 연결해 공장 가동률과 원물 수익을 함께 높입니다.</p>
+                  <p class="story-panel-spec">HACCP 인증 설비 우선 매칭 · 구좌 당근 · 성산 월동무 · 대정 마늘</p>
+                </article>
+
+                <article class="story-panel" data-story-panel="2" hidden>
+                  <div class="story-panel-num-row">
+                    <span class="story-big-num">03</span>
+                    <span class="story-panel-kicker">STEP 03 · 4대 AI 에이전트 &amp; 30만 원 검증</span>
+                  </div>
+                  <h3 class="story-panel-title">7일·50만 원 이하로 설계하고, 30만 원으로 작게 검증합니다.</h3>
+                  <p class="story-panel-desc">① 니치 발굴(가상 고객 1,000명 시뮬레이션) → ② 라벨·상세페이지·숏폼 20종 자동 제작 → ③ 사전 재고 0원·2주 30만 원 테스트(CTR 1.5%·장바구니 3% 기준)로 하위 70% 소재를 자동 중단하고 검증된 상위 30%에만 집중합니다.</p>
+                  <p class="story-panel-spec">식품표시광고법 자동 필터링 + 대표(홍지민) 최종 승인 HITL</p>
+                </article>
+
+                <article class="story-panel" data-story-panel="3" hidden>
+                  <div class="story-panel-num-row">
+                    <span class="story-big-num">04</span>
+                    <span class="story-panel-kicker">STEP 04 · 축제 팬덤 &amp; 크로스-브랜드 플라이휠</span>
+                  </div>
+                  <h3 class="story-panel-title">3일 축제를 365일 팬덤으로, 배운 데이터로 다음을 짓습니다.</h3>
+                  <p class="story-panel-desc">리뷰·CS 감성 분석 결과를 다음 제조 배치 스펙에 반영하고, 소진 시점(D+21) 맞춤 리타겟팅과 축제 QR 구독 전환을 운영합니다. 한 브랜드에서 학습한 타깃·카피·가격·리뷰 데이터는 다음 브랜드의 초기값이 되며 큐텐 재팬·아마존 US 직구로 확장합니다.</p>
+                  <p class="story-panel-spec">4대 전략 DB 공유 · 5번째+ 신규 브랜드 첫 달 ROAS 420%+ 목표</p>
+                </article>
+              </div>
+
+              <div class="story-bottom-row">
+                <span class="story-counter" data-story-counter>01 / 04</span>
+                <a class="scroll-cue scroll-cue-dark" href="#concepts" aria-label="다음 화면 초니치 브랜드로 이동">
+                  <span class="scroll-cue-label">SCROLL</span>
+                  <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-fill" data-dwell-fill="story"></span></span>
+                  <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 04 · 초니치 브랜드 스포트라이트 (완전한 풀스크린 1화면) -->
+    <section class="screen-chapter chapter-concepts" id="concepts" data-chapter="concepts" aria-labelledby="concepts-heading" data-concept-showcase>
+      <div class="container stage-inner">
         <div class="concepts-header reveal">
           <div>
             <p class="chapter-index">03 · HYPER-NICHE PORTFOLIO</p>
@@ -430,12 +410,19 @@
             </div>
           </button>
         </div>
+
+        <div class="chapter-next-row">
+          <a class="scroll-cue scroll-cue-dark" href="#rs" aria-label="다음 화면 매출 쉐어 42%로 이동">
+            <span class="scroll-cue-label">NEXT · 매출 쉐어 42%</span>
+            <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Chapter 04 · 대형 옵시디언 매출 쉐어(RS) 레저 -->
-    <section class="chapter chapter-rs" id="rs" aria-labelledby="rs-heading" data-rs-section>
-      <div class="container rs-inner">
+    <!-- PAGE 05 · 옵시디언 매출 쉐어(RS) 레저 (완전한 풀스크린 1화면) -->
+    <section class="screen-chapter chapter-rs" id="rs" data-chapter="rs" aria-labelledby="rs-heading" data-rs-section>
+      <div class="container stage-inner rs-inner">
         <div class="rs-hero-row reveal">
           <div class="rs-headline-col">
             <p class="chapter-index chapter-index-light">04 · TRANSPARENT REVENUE SHARE · 객단가 28,000원 팀 시뮬레이션</p>
@@ -495,12 +482,19 @@
             <p class="rs-pillar-body">① HACCP·6차산업 인증 가공소 우선 선별 · ② 별점 3점 이하 2건 연속 품질 조기 경보 및 복수 백업망 · ③ 식품표시광고법 자동 필터링 + 대표 최종 승인</p>
           </article>
         </div>
+
+        <div class="chapter-next-row">
+          <a class="scroll-cue scroll-cue-light" href="#partner" aria-label="다음 화면 파트너 협업 문의 및 팀 종지로 이동">
+            <span class="scroll-cue-label">NEXT · 파트너 문의 &amp; 팀 종지</span>
+            <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Chapter 05 · 파트너 협업 문의 + 팀 종지 & 2027-2029 로드맵 -->
-    <section class="chapter chapter-partner" id="partner" aria-labelledby="partner-heading">
-      <div class="container">
+    <!-- PAGE 06 · 파트너 협업 문의 + 팀 종지 & 로드맵 -->
+    <section class="screen-chapter chapter-partner" id="partner" data-chapter="partner" aria-labelledby="partner-heading">
+      <div class="container stage-inner">
         <div class="partner-split">
           <div class="partner-copy reveal">
             <p class="chapter-index">05 · PARTNER RECRUITMENT · 제주 구좌 · 성산 · 대정</p>
@@ -620,7 +614,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="footer-mark" href="#top" data-logo-slot aria-label="ZITDA 짓다 최상단으로 이동">
+        <a class="footer-mark" href="#hero" data-logo-slot aria-label="ZITDA 짓다 최상단으로 이동">
           <span class="brand-wordmark-en">ZITDA</span>
           <span class="brand-wordmark-ko">짓다</span>
         </a>
