@@ -49,6 +49,9 @@
     <span class="edge-label" data-edge-label>짓다</span>
   </div>
 
+  <!-- 이야기 장에 들어서면 화면 전체가 천천히 어두워짐 -->
+  <div class="story-veil" aria-hidden="true"></div>
+
   <main id="main">
 
     <!-- ============ 00 · 히어로: 마우스를 따라 움직이는 커튼 ============ -->
@@ -190,6 +193,47 @@
               <em>로컬크리에이터</em>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ============ 00.5 · 이야기: 히어로 아래에서 화면이 어두워지고 영상이 시작됨 ============ -->
+    <div class="runway runway-story" id="story">
+    <section class="sec-story pg" data-chapter="00" data-label="이야기" data-ink="dark" aria-labelledby="story-title" data-story>
+      <div class="story-stage">
+        <video class="story-video" data-story-video playsinline preload="none" poster="./assets/story/zitda-story-poster.jpg"
+          data-src-hd="./assets/story/zitda-story-1080.mp4" data-src-sd="./assets/story/zitda-story-720.mp4"
+          aria-label="짓다 소개 영상, 3분 10초. 자막이 영상에 포함되어 있습니다."></video>
+        <div class="story-intro" data-story-intro>
+          <p class="story-eyebrow"><span>STORY</span><i></i><span>3:10</span></p>
+          <h2 class="story-title" id="story-title">제주 구좌읍, 한 농가의 겨울에서 시작합니다.</h2>
+          <button class="story-play" type="button" data-story-play>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <span>영상 보기</span>
+          </button>
+        </div>
+        <div class="story-end" data-story-end>
+          <p class="story-end-line">농가는 원물을 짓고, AI는 브랜드를 짓다.</p>
+          <div class="story-end-actions">
+            <button class="story-chip" type="button" data-story-replay>다시 보기</button>
+            <a class="story-chip story-chip-solid" href="#problem">이어서 보기</a>
+          </div>
+        </div>
+        <div class="story-bar" data-story-bar>
+          <button class="story-btn" type="button" data-story-toggle aria-label="일시정지">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <div class="story-track" data-story-track role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="190" aria-valuenow="0">
+            <span class="story-fill" data-story-fill></span>
+          </div>
+          <span class="story-time" data-story-time>0:00 / 3:10</span>
+          <button class="story-btn story-sound" type="button" data-story-sound aria-label="소리 켜기">
+            <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="story-sound-label">소리 켜기</span>
+          </button>
         </div>
       </div>
     </section>

@@ -760,8 +760,9 @@
         edge.classList.toggle("is-hero", ci === 0);
       }
       const chapter = page.dataset.chapter;
-      if (chapter !== lastChapter) {
-        lastChapter = chapter;
+      const key = chapter + page.dataset.label;
+      if (key !== lastChapter) {
+        lastChapter = key;
         if (edgeNum && edgeLabel) {
           edgeNum.textContent = chapter;
           edgeLabel.textContent = page.dataset.label;
@@ -798,6 +799,117 @@
       nav.addEventListener("click", (e) => { if (e.target.closest("a")) close(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
     }
+  }
+
+
+  /* ---------------- 00.5 이야기: 화면이 어두워지고 영상이 시작됨 ----------------
+     스크롤 위치는 단계만 고름(어두워짐 → 재생 → 벗어나면 멈춤). 밝기·영상 등장은 CSS 시간 전환. */
+  function initStory() {
+    const sec = document.querySelector("[data-story]");
+    const video = sec && sec.querySelector("[data-story-video]");
+    if (!sec || !video) return;
+    const $ = (s) => sec.querySelector(s);
+    const fill = $("[data-story-fill]"), track = $("[data-story-track]"), time = $("[data-story-time]");
+    const soundBtn = $("[data-story-sound]"), toggleBtn = $("[data-story-toggle]");
+    const body = document.body;
+    let loaded = false, dim = false, inPlace = false, userPaused = false, wantSound = false, uiTimer = 0;
+
+    const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      const small = window.matchMedia("(max-width: 959px)").matches || (navigator.connection && navigator.connection.saveData);
+      video.src = small ? video.dataset.srcSd : video.dataset.srcHd;
+      video.preload = "auto";
+    }
+    function setSound(on) {
+      video.muted = !on;
+      sec.classList.toggle("is-unmuted", on);
+      soundBtn.setAttribute("aria-label", on ? "소리 끄기" : "소리 켜기");
+    }
+    function play() {
+      load();
+      sec.classList.remove("is-ended");
+      setSound(wantSound);
+      const tryMuted = () => { setSound(false); return video.play(); };
+      // 소리를 켠 채 재생을 시도하고, 브라우저가 막으면 소리 없이 재생
+      video.play().catch(() => tryMuted()).then(() => {
+        sec.classList.add("is-started");
+        sec.classList.remove("needs-tap");
+      }).catch(() => sec.classList.add("needs-tap"));
+    }
+    function pause() { if (!video.paused) video.pause(); }
+    function showUi() {
+      sec.classList.add("show-ui");
+      clearTimeout(uiTimer);
+      uiTimer = setTimeout(() => sec.classList.remove("show-ui"), 2600);
+    }
+
+    function check() {
+      const r = sec.getBoundingClientRect(), vh = window.innerHeight;
+      const nowDim = r.top < vh * 0.62 && r.bottom > vh * 0.6;
+      const nowIn = r.top < vh * 0.12 && r.bottom > vh * 0.55;
+      if (window.scrollY > vh * 0.3 && r.top < vh * 1.2) load();
+      if (nowDim !== dim) {
+        dim = nowDim;
+        body.classList.toggle("is-story", dim);
+        sec.classList.toggle("is-dim", dim);
+      }
+      if (nowIn !== inPlace) {
+        inPlace = nowIn;
+        if (inPlace && !userPaused && !sec.classList.contains("is-ended")) setTimeout(() => { if (inPlace) play(); }, 700);
+        if (!inPlace) pause();
+      }
+    }
+
+    video.addEventListener("play", () => { sec.classList.remove("is-paused"); sec.classList.add("is-playing"); toggleBtn.setAttribute("aria-label", "일시정지"); });
+    video.addEventListener("pause", () => { sec.classList.add("is-paused"); sec.classList.remove("is-playing"); toggleBtn.setAttribute("aria-label", "재생"); });
+    video.addEventListener("timeupdate", () => {
+      const d = video.duration || 190;
+      fill.style.setProperty("--p", (video.currentTime / d).toFixed(4));
+      time.textContent = fmt(video.currentTime) + " / " + fmt(d);
+      track.setAttribute("aria-valuenow", String(Math.floor(video.currentTime)));
+    });
+    video.addEventListener("ended", () => { sec.classList.add("is-ended"); userPaused = true; });
+
+    toggleBtn.addEventListener("click", () => {
+      if (video.paused) { userPaused = false; play(); } else { userPaused = true; pause(); }
+    });
+    video.addEventListener("click", () => toggleBtn.click());
+    soundBtn.addEventListener("click", () => { wantSound = video.muted; setSound(wantSound); if (video.paused) { userPaused = false; play(); } });
+    $("[data-story-play]").addEventListener("click", () => { userPaused = false; wantSound = true; play(); });
+    $("[data-story-replay]").addEventListener("click", () => { video.currentTime = 0; userPaused = false; play(); });
+    const seek = (x) => {
+      const r = track.getBoundingClientRect();
+      if (video.duration) video.currentTime = clamp((x - r.left) / r.width, 0, 1) * video.duration;
+    };
+    track.addEventListener("pointerdown", (e) => {
+      seek(e.clientX);
+      track.setPointerCapture(e.pointerId);
+      const move = (ev) => seek(ev.clientX);
+      track.addEventListener("pointermove", move);
+      track.addEventListener("pointerup", () => track.removeEventListener("pointermove", move), { once: true });
+    });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { video.currentTime += 5; e.preventDefault(); }
+      if (e.key === "ArrowLeft") { video.currentTime -= 5; e.preventDefault(); }
+    });
+    sec.addEventListener("pointermove", showUi);
+    sec.addEventListener("touchstart", showUi, { passive: true });
+    // 화면을 처음 누르거나 키를 누른 뒤에는 소리를 켠 채로 재생할 수 있음
+    const firstGesture = () => { wantSound = true; window.removeEventListener("pointerdown", firstGesture); window.removeEventListener("keydown", firstGesture); };
+    window.addEventListener("pointerdown", firstGesture);
+    window.addEventListener("keydown", firstGesture);
+    // 다른 탭에 다녀오면 멈췄던 자리에서 이어서 재생
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pause();
+      else if (inPlace && !userPaused && sec.classList.contains("is-started") && !sec.classList.contains("is-ended")) play();
+    });
+
+    let ticking = false;
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; check(); }); } }, { passive: true });
+    window.addEventListener("resize", check);
+    check();
   }
 
   /* ---------------- 숫자 카운트업 ---------------- */
@@ -1043,6 +1155,7 @@
     initCurtain();
     initSteppers();
     initChrome();
+    initStory();
     initReveals();
     initLoop();
     initPartnerForm();

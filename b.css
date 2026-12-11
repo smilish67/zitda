@@ -1279,3 +1279,101 @@ html:not(.js) .aw-view:first-child { opacity: 1; visibility: visible; }
   @keyframes mark-fade { 50% { opacity: .35; } }
   .st-hint::after { animation: none; }
 }
+
+/* ============================================================
+   00.5 · 이야기 (영상)
+   - 히어로 아래로 내려오면 화면 전체가 천천히 어두워지고(.story-veil),
+     장이 자리를 잡으면 영상이 시작됨. 위치는 "켜짐/꺼짐"만 정하고
+     밝기 변화는 시간 기반 전환으로 재생(스크롤에 묶인 진행 없음).
+   ============================================================ */
+.story-veil {
+  position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  background: #050605; opacity: 0; transition: opacity 1.4s var(--ease);
+}
+body.is-story .story-veil { opacity: 1; }
+.site-header, .edge-ruler, .edge-meta { transition: opacity .9s var(--ease); }
+body.is-story .site-header:not(:hover):not(:focus-within) { opacity: .16; }
+body.is-story .edge-ruler, body.is-story .edge-meta { opacity: .12; }
+
+.sec-story {
+  position: relative; z-index: 41; height: 100svh; min-height: 420px; /* 넓은 화면에서는 .pg 규칙으로 sticky */
+  background: #050605; color: var(--light); overflow: hidden;
+}
+.story-stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.story-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #050605;
+  opacity: 0; transform: scale(1.015); transition: opacity 1.6s var(--ease) .2s, transform 2.4s var(--ease) .2s;
+}
+.sec-story.is-playing .story-video, .sec-story.is-started .story-video { opacity: 1; transform: none; }
+
+/* 시작 전: 가운데 짧은 제목 */
+.story-intro {
+  position: relative; z-index: 2; display: grid; justify-items: center; gap: 18px; padding: 0 var(--gutter); text-align: center;
+  opacity: 0; transform: translateY(10px); transition: opacity 1s var(--ease) .5s, transform 1.2s var(--ease) .5s;
+}
+.sec-story.is-dim .story-intro { opacity: 1; transform: none; }
+.sec-story.is-started .story-intro { opacity: 0; transform: none; transition: opacity .8s var(--ease); pointer-events: none; }
+.story-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .24em; color: rgba(245, 243, 238, .55); }
+.story-eyebrow i { width: 28px; height: 1px; background: currentColor; opacity: .6; }
+.story-title { margin: 0; font-size: clamp(22px, 2.4vw, 34px); font-weight: 300; letter-spacing: -.01em; line-height: 1.45; word-break: keep-all; color: var(--light); }
+.story-play {
+  display: none; align-items: center; gap: 10px; margin-top: 10px; padding: 12px 22px 12px 16px; border-radius: 999px;
+  border: 1px solid rgba(245, 243, 238, .35); background: rgba(245, 243, 238, .06); color: var(--light);
+  font: 500 15px var(--sans); cursor: pointer; transition: background .3s, border-color .3s;
+}
+.story-play svg { width: 18px; height: 18px; fill: currentColor; }
+.story-play:hover { background: rgba(245, 243, 238, .14); border-color: rgba(245, 243, 238, .6); }
+.sec-story.needs-tap .story-play { display: inline-flex; }
+
+/* 재생 막대: 마우스를 움직이면 드러나고, 가만히 있으면 사라짐 */
+.story-bar {
+  position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: clamp(18px, 3.2svh, 32px);
+  display: flex; align-items: center; gap: 16px; padding: 10px 14px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(20, 24, 20, .55), rgba(10, 12, 10, .7)); border: 1px solid rgba(245, 243, 238, .08);
+  opacity: 0; transform: translateY(6px); transition: opacity .5s var(--ease), transform .5s var(--ease); pointer-events: none;
+}
+.sec-story.is-started.show-ui .story-bar, .sec-story.is-started:not(.is-unmuted) .story-bar, .sec-story.is-started.is-paused .story-bar, .sec-story.is-started:focus-within .story-bar { opacity: 1; transform: none; pointer-events: auto; }
+.story-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; height: 34px; min-width: 34px; padding: 0 8px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--light); font: 500 13px var(--sans); cursor: pointer; justify-content: center;
+}
+.story-btn:hover { background: rgba(245, 243, 238, .1); }
+.story-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.story-btn .i-play, .sec-story.is-paused .story-btn .i-pause { display: none; }
+.sec-story.is-paused .story-btn .i-play { display: block; }
+.story-sound .i-on, .sec-story.is-unmuted .story-sound .i-off { display: none; }
+.sec-story.is-unmuted .story-sound .i-on { display: block; }
+.sec-story.is-unmuted .story-sound-label { display: none; }
+.story-sound { padding: 0 12px 0 8px; }
+.sec-story:not(.is-unmuted) .story-sound { color: var(--gold); box-shadow: inset 0 0 0 1px rgba(227, 190, 122, .45); }
+.story-track { position: relative; flex: 1; height: 18px; cursor: pointer; outline: none; }
+.story-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: rgba(245, 243, 238, .18); border-radius: 2px; }
+.story-fill { position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; width: calc(var(--p, 0) * 100%); background: var(--mint); border-radius: 2px; }
+.story-fill::after { content: ""; position: absolute; right: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--light); opacity: 0; transition: opacity .2s; }
+.story-track:hover .story-fill::after, .story-track:focus-visible .story-fill::after { opacity: 1; }
+.story-time { flex: none; font-family: var(--mono); font-size: 12px; color: rgba(245, 243, 238, .6); font-variant-numeric: tabular-nums; }
+
+/* 끝: 한 줄과 두 갈래 */
+.story-end {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 26px; text-align: center;
+  background: rgba(5, 6, 5, .72); opacity: 0; pointer-events: none; transition: opacity 1s var(--ease);
+}
+.sec-story.is-ended .story-end { opacity: 1; pointer-events: auto; }
+.story-end-line { margin: 0; padding: 0 var(--gutter); font-size: clamp(20px, 2.2vw, 30px); font-weight: 300; line-height: 1.5; word-break: keep-all; }
+.story-end-actions { display: flex; gap: 12px; }
+.story-chip {
+  display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(245, 243, 238, .35);
+  background: transparent; color: var(--light); font: 500 15px var(--sans); text-decoration: none; cursor: pointer; transition: background .3s;
+}
+.story-chip:hover { background: rgba(245, 243, 238, .1); }
+.story-chip-solid { background: var(--light); color: var(--ink); border-color: var(--light); }
+.story-chip-solid:hover { background: #fff; }
+
+@media (min-width: 960px) and (min-height: 620px) {
+  .runway-story { --dwell: 110svh; }
+  .sec-story.pg { position: sticky; }
+}
+@media (max-width: 959px) {
+  .story-bar { left: 12px; right: 12px; gap: 8px; padding: 6px 8px; }
+  .story-time { display: none; }
+}
